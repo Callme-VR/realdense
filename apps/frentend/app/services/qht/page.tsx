@@ -21,7 +21,7 @@ import TechniqueComparison from "@/components/Fut_pages/TechniqueComparison";
 import GetInTouch from "@/components/Services_pages/GetinTouch";
 
 export const metadata: Metadata = {
-  title: "QHT Hair Transplant - Advanced Precision, Faster Recovery | Realdense Clinic",
+  title: "Realdense Hair Transplant - Advanced Precision, Faster Recovery | Realdense Clinic",
   description:
     "A specialised hair restoration technique using Superfine Cole Punches and SAVA implanters for precise follicle extraction and placement at Realdense Clinic.",
 };

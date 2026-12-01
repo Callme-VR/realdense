@@ -21,7 +21,7 @@ const customHairPricingRows: PricingRow[] = [
     suffix: " per graft",
   },
   {
-    label: "QHT",
+    label: "Realdense",
     prefix: "Starts from ",
     amount: "₹100",
     suffix: " per graft",
@@ -34,7 +34,7 @@ const customHairFactors: FactorCard[] = [
     step: "01",
     title: "Technique Used",
     description:
-      "FUE and QHT are usually more expensive than FUT. Advanced methods like QHT require specialized tools and expertise, raising the overall cost.",
+      "FUE and Realdense are usually more expensive than FUT. Advanced methods like Realdense require specialized tools and expertise, raising the overall cost.",
   },
   {
     step: "02",

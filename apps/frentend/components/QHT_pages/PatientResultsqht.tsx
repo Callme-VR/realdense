@@ -180,8 +180,8 @@ export interface PatientResultsQhtProps {
 export default function PatientResultsQht({
   eyebrow = "PATIENT RESULTS",
   titleLine1 = "Results of",
-  titleLine2 = "QHT Hair Transplant",
-  description = "At Realdense, the QHT hair transplant offers natural-looking hair with a scarless, painless experience, ensuring high precision and speed with greater affordability. With a panel of experienced team and staff, the results are promising and long-lasting.",
+  titleLine2 = "Realdense Hair Transplant",
+  description = "At Realdense Clinic, our hair transplant offers natural-looking hair with a scarless, painless experience, ensuring high precision and speed with greater affordability. With a panel of experienced team and staff, the results are promising and long-lasting.",
   items = transformations,
 }: PatientResultsQhtProps) {
   return (

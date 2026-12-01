@@ -14,7 +14,7 @@ const candidates: CandidateCard[] = [
     step: "01",
     title: "PATIENTS WITH MAA",
     description:
-      "Hair loss gradually affects the hairline and temples. QHT helps restore them with precision and efficiency.",
+      "Hair loss gradually affects the hairline and temples. Realdense helps restore them with precision and efficiency.",
   },
   {
     step: "02",
@@ -32,7 +32,7 @@ const candidates: CandidateCard[] = [
     step: "04",
     title: "Low density",
     description:
-      "If low density is your concern, the QHT technique can offer maximum density, thereby improving overall appearance.",
+      "If low density is your concern, the Realdense technique can offer maximum density, thereby improving overall appearance.",
   },
 ];
 
@@ -48,7 +48,7 @@ export interface IdealCandidateQhtProps {
 export default function IdealCandidateQht({
   eyebrow = "IDEAL CANDIDATES",
   titleLine1 = "Who is an Ideal Candidate for",
-  titleLine2 = "QHT Hair Transplant?",
+  titleLine2 = "Realdense Hair Transplant?",
   subtitle = "Patients experiencing a higher grade of baldness, commonly grade 2 and higher, those suffering from androgenetic hair loss like MAA ( MALE ANDROGENETIC ALOPECIA ), FPHL(FEMALE PATTERN HAIR LOSS), hair thinning, and low density.",
   cards = candidates,
   onCallbackClick,
@@ -161,7 +161,7 @@ export default function IdealCandidateQht({
 
             {/* Middle: Explanatory text */}
             <p className="font-['Plus_Jakarta_Sans'] text-[8px] sm:text-[14.5px] text-white/80 leading-[1.35] sm:leading-relaxed max-w-[130px] sm:max-w-[420px]">
-              Get personalized guidance to understand if QHT is the right option
+              Get personalized guidance to understand if Realdense is the right option
               for your hair restoration journey.
             </p>
 

@@ -26,7 +26,7 @@ const defaultFactors: FactorCard[] = [
     step: "03",
     title: "Treatment Method Chosen",
     description:
-      "Different techniques like FUE or QHT have varying costs depending on their complexity and precision.",
+      "Different techniques like FUE or Realdense have varying costs depending on their complexity and precision.",
   },
   {
     step: "04",
@@ -58,7 +58,7 @@ export default function HairRepairCostOverview({
   titleLine1 = "Hair Transplant Repair",
   titleLine2 = "Cost in india",
   paragraph1 = "The Hair Transplant Repair in India costs differently for different grades of severity of the problem, the chosen method, the number of grafts that will be required, and the clinical expertise. The average costs at our Clinic range between Rs. 60,000 to Rs. 1,20,000 for minor repairs, whereas those for major corrections cost about Rs. 1,50,000 to Rs. 3,00,000.",
-  paragraph2 = "The cost of a hair transplant at a clinic depends on several factors, including the clinic's reputation, the surgeon's experience, the clinic's location, and the specific type of procedure performed (such as QHT, FUE or FUT).",
+  paragraph2 = "The cost of a hair transplant at a clinic depends on several factors, including the clinic's reputation, the surgeon's experience, the clinic's location, and the specific type of procedure performed (such as Realdense, FUE or FUT).",
   factorsTitleLine1 = "The Factors Affecting",
   factorsTitleLine2 = "HAIR TRANSPLANT REPAIR",
   factors = defaultFactors,

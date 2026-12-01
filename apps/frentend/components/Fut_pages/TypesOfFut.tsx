@@ -25,7 +25,7 @@ export default function TypesOfFut({
   ];
 
   const card2Points = [
-    "High FUT graft yield with precise FUE/QHT implantation.",
+    "High FUT graft yield with precise FUE/Realdense implantation.",
     "Improves graft handling and survival rate.",
     "Natural hairline with precise angle, depth & direction.",
     "Ideal for large coverage with refined results.",
@@ -97,11 +97,11 @@ export default function TypesOfFut({
             <div>
               {/* Card Header */}
               <h3 className="font-['Plus_Jakarta_Sans'] text-[18px] sm:text-[21px] font-bold text-[#001e56] tracking-tight mb-2.5 sm:mb-3">
-                FUT with FUE/QHT Implantation Technique
+                FUT with FUE/Realdense Implantation Technique
               </h3>
               <p className="font-['Plus_Jakarta_Sans'] text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#556987] mb-5 sm:mb-6">
                 For patients with advanced baldness, FUT can be combined with
-                FUE or QHT implantation techniques. This allows high graft yield
+                FUE or Realdense implantation techniques. This allows high graft yield
                 with the same precision in graft placement, resulting in a dense
                 and natural hairline.
               </p>
@@ -110,7 +110,7 @@ export default function TypesOfFut({
               <div className="relative w-full rounded-[20px] bg-white p-4 sm:p-5 sm:py-6 border border-white shadow-xs mb-6 overflow-hidden flex items-center justify-center">
                 <Image
                   src="/Fut_page_images/fut-combined-technique.webp"
-                  alt="FUT vs FUE/QHT Implantation Technique comparison"
+                  alt="FUT vs FUE/Realdense Implantation Technique comparison"
                   width={1516}
                   height={550}
                   className="w-full h-auto object-contain"

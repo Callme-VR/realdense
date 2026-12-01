@@ -38,10 +38,10 @@ const benefitCards: BenefitCardData[] = [
     step: "03",
     title: "Quick Recovery",
     description:
-      "The time of healing after recovery becomes very less with QHT Clinics advanced techniques.",
+      "The time of healing after recovery becomes very less with Realdense Clinic's advanced techniques.",
     imageSrc: "/Fue_page_images/benefits-3.webp",
     imageAlt:
-      "03 Quick Recovery - The time of healing after recovery becomes very less with QHT Clinics advanced techniques.",
+      "03 Quick Recovery - The time of healing after recovery becomes very less with Realdense Clinic's advanced techniques.",
   },
 ];
 

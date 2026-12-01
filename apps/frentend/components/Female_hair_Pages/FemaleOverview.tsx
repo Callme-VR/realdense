@@ -12,7 +12,7 @@ const defaultBlock1: OverviewBlockData = {
   titleLine2: "Hair Transplant?",
   paragraphs: [
     "A female hair transplant is a surgical solution to address female pattern baldness and diffuse thinning. The procedure involves transferring healthy follicles from a stable donor area, typically the back of the scalp, to areas experiencing hair loss.",
-    "At our Clinic, every step is guided by our proprietary QHT technique, delivering high graft survival, minimal downtime, and a natural aesthetic tailored to the female hairline. Whether you’re dealing with widening of the part.",
+    "At our Clinic, every step is guided by our proprietary Realdense technique, delivering high graft survival, minimal downtime, and a natural aesthetic tailored to the female hairline. Whether you’re dealing with widening of the part.",
   ],
   imageSrc: "/Female_pages_images/first.webp",
   imageAlt: "What is Female Hair Transplant - Natural hairline restoration",

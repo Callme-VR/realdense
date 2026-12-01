@@ -14,7 +14,7 @@ const crownHairFaqs: FAQItem[] = [
     id: 2,
     question: "Which technique is better for crown hair Transplant?",
     answer:
-      "Both FUE and QHT are effective, but QHT offers superior precision for matching the natural whorl angle with faster healing and higher graft survival.",
+      "Both FUE and Realdense are effective, but Realdense offers superior precision for matching the natural whorl angle with faster healing and higher graft survival.",
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ const crownHairFaqs: FAQItem[] = [
     id: 5,
     question: "Does a crown hair transplant leave scars after surgery?",
     answer:
-      "With advanced micro-punch FUE and QHT techniques, extraction points heal into tiny micro-dots that are virtually imperceptible even with short hair.",
+      "With advanced micro-punch FUE and Realdense techniques, extraction points heal into tiny micro-dots that are virtually imperceptible even with short hair.",
   },
 ];
 

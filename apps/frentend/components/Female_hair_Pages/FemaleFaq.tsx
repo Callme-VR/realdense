@@ -20,19 +20,19 @@ const femaleFaqs: FAQItem[] = [
     id: 3,
     question: "Which method does not hurt as much?",
     answer:
-      "Both FUE and QHT procedures are performed under local anaesthesia and cause minimal discomfort. Most women experience very little pain during the procedure and only mild soreness during early recovery.",
+      "Both FUE and Realdense procedures are performed under local anaesthesia and cause minimal discomfort. Most women experience very little pain during the procedure and only mild soreness during early recovery.",
   },
   {
     id: 4,
     question: "Which approach is the most natural?",
     answer:
-      "QHT and micro-FUE offer the most natural appearance because follicles are transplanted at the exact natural angle, direction, and depth tailored to female hair growth patterns.",
+      "Realdense and micro-FUE offer the most natural appearance because follicles are transplanted at the exact natural angle, direction, and depth tailored to female hair growth patterns.",
   },
   {
     id: 5,
     question: "Which is the quicker recovery procedure?",
     answer:
-      "FUE and QHT have significantly faster recovery times than traditional strip FUT, allowing most patients to resume everyday activities within 7 to 10 days with minimal visible downtime.",
+      "FUE and Realdense have significantly faster recovery times than traditional strip FUT, allowing most patients to resume everyday activities within 7 to 10 days with minimal visible downtime.",
   },
 ];
 

@@ -26,7 +26,7 @@ const benefitCards: HairRepairBenefitCardData[] = [
     step: "02",
     title: "Permanent Results",
     description:
-      "The Corrective Hair Transplant procedures at QHT Clinic ensure natural and long-lasting results.",
+      "The Corrective Hair Transplant procedures at Realdense Clinic ensure natural and long-lasting results.",
     imageSrc: "/Ultra_page_images/Benefits-2.webp",
     imageAlt: "02 Permanent Results",
   },
@@ -35,7 +35,7 @@ const benefitCards: HairRepairBenefitCardData[] = [
     step: "03",
     title: "Using Advanced techniques",
     description:
-      "The repair methods used by experts at QHT Clinic are safe and leave negligible scars.",
+      "The repair methods used by experts at Realdense Clinic are safe and leave negligible scars.",
     imageSrc: "/Hair_repair_pages/Benefits-3.webp",
     imageAlt: "03 Using Advanced techniques",
   },

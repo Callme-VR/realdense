@@ -13,33 +13,33 @@ export interface FAQItem {
 const defaultFaqData: FAQItem[] = [
   {
     id: 1,
-    question: "What is QHT hair transplant?",
+    question: "What is Realdense hair transplant?",
     answer:
-      "QHT (Quick Hair Transplant) is a specialised hair restoration technique using superfine Cole punches and SAVA implanters for precise follicle extraction and implantation.",
+      "Realdense hair transplant is a specialised hair restoration technique using superfine Cole punches and SAVA implanters for precise follicle extraction and implantation.",
   },
   {
     id: 2,
-    question: "Is QHT hair transplant present in india?",
+    question: "Is Realdense hair transplant present in india?",
     answer:
-      "Yes, QHT hair transplant is available in India at specialized clinics like RealDense, featuring advanced extraction punches and SAVA implanters for maximum graft survival and density.",
+      "Yes, Realdense hair transplant is available in India at Realdense Clinic, featuring advanced extraction punches and SAVA implanters for maximum graft survival and density.",
   },
   {
     id: 3,
-    question: "Is QHT hair transplant present in affordable?",
+    question: "Is Realdense hair transplant affordable?",
     answer:
-      "Yes, QHT hair transplant is offered at affordable and competitive pricing at RealDense, providing high graft yield and natural results with flexible, transparent plans.",
+      "Yes, Realdense hair transplant is offered at affordable and competitive pricing at Realdense Clinic, providing high graft yield and natural results with flexible, transparent plans.",
   },
   {
     id: 4,
-    question: "Is QHT painful?",
+    question: "Is Realdense painful?",
     answer:
-      "No, QHT is virtually painless because it is performed under local anaesthesia. Patients experience minimal discomfort during follicle extraction and implantation with a swift, comfortable recovery.",
+      "No, Realdense hair transplant is virtually painless because it is performed under local anaesthesia. Patients experience minimal discomfort during follicle extraction and implantation with a swift, comfortable recovery.",
   },
   {
     id: 5,
-    question: "Will the QHT Scar be visible?",
+    question: "Will the Realdense Scar be visible?",
     answer:
-      "No, QHT uses superfine micro-punches that leave tiny pinprick extraction sites rather than linear scars, healing into microscopic dots that remain undetectable even with short haircuts.",
+      "No, Realdense hair transplant uses superfine micro-punches that leave tiny pinprick extraction sites rather than linear scars, healing into microscopic dots that remain undetectable even with short haircuts.",
   },
 ];
 
@@ -52,7 +52,7 @@ export interface FaqQhtProps {
 
 export default function Faqqht({
   titlePart1 = "FAQ’S for",
-  titlePart2 = "QHT Hair Transplant",
+  titlePart2 = "Realdense Hair Transplant",
   description = "At RealDense, our care doesn't end after surgery. We provide complete post-operative support to ensure smooth recovery and long-lasting, natural results.",
   faqs = defaultFaqData,
 }: FaqQhtProps) {

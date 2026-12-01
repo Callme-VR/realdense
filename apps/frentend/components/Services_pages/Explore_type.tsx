@@ -41,7 +41,7 @@ const serviceCategories: ServiceCategory[] = [
       },
       {
         id: "qht",
-        title: "QHT Hair Transplant",
+        title: "Realdense Hair Transplant",
         description: "Advanced minimally invasive technique for precise and natural results.",
         image: "/service_page_images/service-qht.webp",
         href: "/services/qht",

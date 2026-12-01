@@ -17,7 +17,7 @@ const defaultComparisonData: FemaleComparisonRow[] = [
   {
     feature: "Precision",
     qht: "Higher precision with controlled angle, depth, and direction",
-    fue: "Good precision but less control compared to QHT",
+    fue: "Good precision but less control compared to Realdense",
   },
   {
     feature: "Scarring",
@@ -27,7 +27,7 @@ const defaultComparisonData: FemaleComparisonRow[] = [
   {
     feature: "Recovery Time",
     qht: "Faster healing due to reduced handling of grafts",
-    fue: "Slightly longer recovery compared to QHT",
+    fue: "Slightly longer recovery compared to Realdense",
   },
   {
     feature: "Suitable For",
@@ -45,7 +45,7 @@ export interface FemaleComparisonProps {
 
 export default function FemaleComparison({
   titlePart1 = "Compare of",
-  titlePart2 = "QHT vs FUE Hair Treatment",
+  titlePart2 = "Realdense vs FUE Hair Treatment",
   subtitle = "When considering female hair transplants, both DHI and FUE are popular techniques, each with its own advantages and limitations.",
   data = defaultComparisonData,
 }: FemaleComparisonProps) {
@@ -112,7 +112,7 @@ export default function FemaleComparison({
               {/* Header: QHT / FUE */}
               <div className="bg-[#bce0fa] py-4 sm:py-5 grid grid-cols-2 min-h-[60px] sm:min-h-[64px] items-center text-center">
                 <span className="font-['Plus_Jakarta_Sans'] text-[15.5px] sm:text-[17px] font-extrabold text-[#001e56]">
-                  QHT
+                  Realdense
                 </span>
                 <span className="font-['Plus_Jakarta_Sans'] text-[15.5px] sm:text-[17px] font-extrabold text-[#001e56]">
                   FUE

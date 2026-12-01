@@ -12,10 +12,10 @@ interface TypesOfFueQhtProps {
 }
 
 export default function TypesOfFueQht({
-  eyebrow = "TYPES OF QHT",
+  eyebrow = "TYPES OF REALDENSE",
   titleLine1 = "Types of",
-  titleLine2 = "QHT Hair Transplant?",
-  subtitle = `RealDense offers two QHT methods: Crown Hair Transplant and Hairline Transplant.
+  titleLine2 = "Realdense Hair Transplant?",
+  subtitle = `Realdense offers two signature methods: Crown Hair Transplant and Hairline Transplant.
 Compare them with FUE to find the right approach.`,
 }: TypesOfFueQhtProps) {
   const card1Points = [
@@ -57,7 +57,7 @@ Compare them with FUE to find the right approach.`,
             <div>
               {/* Card Header */}
               <h3 className="font-['Plus_Jakarta_Sans'] text-[18px] sm:text-[21px] font-bold text-[#001e56] tracking-tight mb-2.5 sm:mb-3">
-                QHT crown hair transplant
+                Realdense crown hair transplant
               </h3>
               <p className="font-['Plus_Jakarta_Sans'] text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#556987] mb-5 sm:mb-6">
                 Best for those experiencing crown baldness. Provides maximum coverage and helps in camouflaging the bald spots
@@ -67,7 +67,7 @@ Compare them with FUE to find the right approach.`,
               <div className="relative w-full rounded-[20px] bg-white p-4 sm:p-5 sm:py-6 border border-white shadow-xs mb-6 overflow-hidden flex items-center justify-center">
                 <Image
                   src="/Fue_page_images/fue-technique.webp"
-                  alt="QHT Crown Hair Transplant: Doner Area, Follicle extraction, and Graft implantation"
+                  alt="Realdense Crown Hair Transplant: Doner Area, Follicle extraction, and Graft implantation"
                   width={1516}
                   height={534}
                   className="w-full h-auto object-contain"
@@ -96,7 +96,7 @@ Compare them with FUE to find the right approach.`,
             <div>
               {/* Card Header */}
               <h3 className="font-['Plus_Jakarta_Sans'] text-[18px] sm:text-[21px] font-bold text-[#001e56] tracking-tight mb-2.5 sm:mb-3">
-                QHT hairline transplant
+                Realdense hairline transplant
               </h3>
               <p className="font-['Plus_Jakarta_Sans'] text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#556987] mb-5 sm:mb-6">
                 A great choice for those seeking a treatment for hairline restoration. Provides a natural-looking hairline with no scar visibility.
@@ -106,7 +106,7 @@ Compare them with FUE to find the right approach.`,
               <div className="relative w-full rounded-[20px] bg-white p-4 sm:p-5 sm:py-6 border border-white shadow-xs mb-6 overflow-hidden flex items-center justify-center">
                 <Image
                   src="/Fue_page_images/fue_qht.webp"
-                  alt="QHT Hairline Transplant: Punch Insertion, Extraction of Follicular Units, and Implantation of the Grafts"
+                  alt="Realdense Hairline Transplant: Punch Insertion, Extraction of Follicular Units, and Implantation of the Grafts"
                   width={1516}
                   height={550}
                   className="w-full h-auto object-contain"

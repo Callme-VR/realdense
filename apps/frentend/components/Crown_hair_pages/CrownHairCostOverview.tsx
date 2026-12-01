@@ -26,7 +26,7 @@ const defaultFactorsRow1: CrownHairFactorCard[] = [
     step: "03",
     title: "Technique Used",
     description:
-      "FUE and QHT are usually more expensive than FUT. Advanced methods like QHT require specialized tools and expertise, raising the overall cost.",
+      "FUE and Realdense are usually more expensive than FUT. Advanced methods like Realdense require specialized tools and expertise, raising the overall cost.",
   },
   {
     step: "04",

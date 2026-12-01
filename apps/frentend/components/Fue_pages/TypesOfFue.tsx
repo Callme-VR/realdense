@@ -15,8 +15,8 @@ export default function TypesOfFue({
   eyebrow = "TYPES OF FUE",
   titleLine1 = "Types of",
   titleLine2 = "FUE Hair Transplant?",
-  subtitle = `Different types of FUE Hair Transplant methods are there at QHT Clinic.
-                Here, we follow QHT technique which is an advanced FUE technique equipped with modern enhancements.`,
+  subtitle = `Different types of FUE Hair Transplant methods are there at Realdense Clinic.
+                Here, we follow Realdense technique which is an advanced FUE technique equipped with modern enhancements.`,
 }: TypesOfFueProps) {
   const card1Points = [
     "Precise follicle extraction.",
@@ -95,17 +95,17 @@ export default function TypesOfFue({
             <div>
               {/* Card Header */}
               <h3 className="font-['Plus_Jakarta_Sans'] text-[18px] sm:text-[21px] font-bold text-[#001e56] tracking-tight mb-2.5 sm:mb-3">
-                QHT Implantation Technique
+                Realdense Implantation Technique
               </h3>
               <p className="font-['Plus_Jakarta_Sans'] text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#556987] mb-5 sm:mb-6">
-                QHT (Quick Hair Transplant) uses Superfine Cole Punches for follicle extraction and SAVA implanters for placement, according to the provided clinic reference.
+                Realdense Hair Transplant uses Superfine Cole Punches for follicle extraction and SAVA implanters for placement, according to the provided clinic reference.
               </p>
 
               {/* Diagram Box */}
               <div className="relative w-full rounded-[20px] bg-white p-4 sm:p-5 sm:py-6 border border-white shadow-xs mb-6 overflow-hidden flex items-center justify-center">
                 <Image
                   src="/Fue_page_images/fue_qht.webp"
-                  alt="FUT vs FUE/QHT Implantation Technique comparison"
+                  alt="FUT vs FUE/Realdense Implantation Technique comparison"
                   width={1516}
                   height={550}
                   className="w-full h-auto object-contain"

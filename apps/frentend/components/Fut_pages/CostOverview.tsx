@@ -13,7 +13,7 @@ interface PricingRow {
 const defaultPricingRows: PricingRow[] = [
   { label: "FUE", price: "Starts from ₹50 per graft" },
   { label: "FUT", price: "Starts from ₹70 per graft", highlighted: true },
-  { label: "QHT", price: "Starts from ₹100 per graft" },
+  { label: "Realdense", price: "Starts from ₹100 per graft" },
 ];
 
 /* ── Factor card data ── */
@@ -67,7 +67,7 @@ export default function CostOverview({
   titleLine1 = "FUT Hair Transplant",
   titleLine2 = "Cost in India",
   paragraphs = [
-    "FUT is generally more cost-effective than FUE or QHT, especially for high-volume sessions. Cost depends on the number of grafts, surgeon's expertise, clinic, and aftercare.",
+    "FUT is generally more cost-effective than FUE or Realdense, especially for high-volume sessions. Cost depends on the number of grafts, surgeon's expertise, clinic, and aftercare.",
     "The final cost is determined after a detailed consultation based on the required grafts. RealDense offers transparent pricing, post-surgery support, and follow-up care.",
   ],
   pricingRows = defaultPricingRows,

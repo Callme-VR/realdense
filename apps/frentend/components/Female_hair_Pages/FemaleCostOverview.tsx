@@ -21,7 +21,7 @@ const femalePricingRows: PricingRow[] = [
     suffix: " per graft",
   },
   {
-    label: "QHT",
+    label: "Realdense",
     prefix: "Starts from ",
     amount: "₹100",
     suffix: " per graft",
@@ -45,7 +45,7 @@ const femaleFactors: FactorCard[] = [
     step: "02",
     title: "Technique Used",
     description:
-      "More complex techniques such as FUE or QHT tend to be more expensive than a standard FUT on the basis of accuracy and recovery.",
+      "More complex techniques such as FUE or Realdense tend to be more expensive than a standard FUT on the basis of accuracy and recovery.",
   },
   {
     step: "03",

@@ -88,12 +88,12 @@ export default function HairRepairTypes({
             </div>
           </div>
 
-          {/* Card 2: QHT Technique */}
+          {/* Card 2: Realdense Technique */}
           <div className="flex flex-col justify-between rounded-[22px] sm:rounded-[28px] bg-[#f0f7fe] border border-[#dcecfe] p-5 sm:p-7 lg:p-9 shadow-xs">
             <div>
               {/* Card Header */}
               <h3 className="font-['Plus_Jakarta_Sans'] text-[18px] sm:text-[21px] font-bold text-[#001e56] tracking-tight mb-2.5 sm:mb-3">
-                QHT Technique
+                Realdense Technique
               </h3>
               <p className="font-['Plus_Jakarta_Sans'] text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#556987] mb-5 sm:mb-6">
                 Superfine Cole Punches and SAWA implanters enable precise graft placement, with recovery in about 5 days.
@@ -103,7 +103,7 @@ export default function HairRepairTypes({
               <div className="relative w-full rounded-[20px] bg-white p-4 sm:p-5 sm:py-6 border border-white shadow-xs mb-6 overflow-hidden flex items-center justify-center">
                 <Image
                   src="/Fue_page_images/fue_qht.webp"
-                  alt="QHT Technique: Punch insertion Around Hair Follicle, Extraction of Follicular Units, and Implantation of the Grafts"
+                  alt="Realdense Technique: Punch insertion Around Hair Follicle, Extraction of Follicular Units, and Implantation of the Grafts"
                   width={1516}
                   height={550}
                   className="w-full h-auto object-contain"

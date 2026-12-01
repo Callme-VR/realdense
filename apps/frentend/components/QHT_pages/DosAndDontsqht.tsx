@@ -98,7 +98,7 @@ export default function DosAndDontsQht({
   eyebrow = "AFTERCARE GUIDE",
   titlePart1 = "Do's and Don'ts",
   titlePart2 = "After Hair Transplant",
-  description = "Follow these essential guidelines after your QHT hair transplant at RealDense to ensure proper healing, healthy growth and long-lasting results.",
+  description = "Follow these essential guidelines after your Realdense hair transplant to ensure proper healing, healthy growth and long-lasting results.",
   donts = defaultDontsList,
   dos = defaultDosList,
 }: DosAndDontsQhtProps) {

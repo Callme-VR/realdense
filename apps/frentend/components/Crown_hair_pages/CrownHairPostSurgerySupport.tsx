@@ -74,7 +74,7 @@ const defaultSupportItems: CrownHairSupportItem[] = [
     id: "regular-follow-ups",
     icon: <CalendarCheckIcon />,
     title: "Regular Follow-ups",
-    description: "Routine follow-ups by the QHT Clinic track the recovery.",
+    description: "Routine follow-ups by the Realdense Clinic track the recovery.",
   },
   {
     id: "medication-prescribing",

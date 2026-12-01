@@ -99,7 +99,7 @@ const customHairSupportItems: SupportItem[] = [
     id: "donor-extraction",
     icon: <MedicalCaseIcon />,
     title: "Donor Extraction",
-    description: "Extraction with FUE/FUT/QHT.",
+    description: "Extraction with FUE/FUT/Realdense.",
   },
   {
     id: "implantation",

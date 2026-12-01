@@ -27,7 +27,7 @@ const defaultPricingRows: PricingRow[] = [
     suffix: " per graft",
   },
   {
-    label: "QHT",
+    label: "Realdense",
     prefix: "Starts from ",
     amount: "₹100",
     suffix: " per graft",
@@ -52,13 +52,13 @@ const defaultFactors: FactorCard[] = [
     step: "02",
     title: "The Technique Chosen",
     description:
-      "FUE method along with its advancement with QHT technique offers high graft survival rates, precision and realistic results.",
+      "FUE method along with its advancement with Realdense technique offers high graft survival rates, precision and realistic results.",
   },
   {
     step: "03",
     title: "Experienced Surgeons",
     description:
-      "At QHT Clinic, transplants are performed by surgeons with years of experience that ensures safety and natural density.",
+      "At Realdense Clinic, transplants are performed by surgeons with years of experience that ensures safety and natural density.",
   },
   {
     step: "04",
@@ -85,7 +85,7 @@ export default function CostOverviewFue({
   titleLine2 = "Cost in india",
   paragraphs = [
     "The FUE Hair Transplant in India relies on various factors like the patient’s degree of baldness, the number of grafts required, the technique opted, and the surgeon’s expertise.",
-    "The cost of a hair transplant at a clinic depends on several factors, including the clinic’s reputation, the surgeon’s experience, the clinic’s location, and the specific type of procedure performed (such as QHT, FUE or FUT).",
+    "The cost of a hair transplant at a clinic depends on several factors, including the clinic’s reputation, the surgeon’s experience, the clinic’s location, and the specific type of procedure performed (such as Realdense, FUE or FUT).",
   ],
   pricingRows = defaultPricingRows,
   factorsTitleLine1 = "The Factors Affecting",

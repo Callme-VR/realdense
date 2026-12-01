@@ -42,7 +42,7 @@ export interface StepByStepProcedureQhtProps {
 export default function StepByStepProcedureQht({
   eyebrow = "STEP BY STEP",
   titleLine1 = "Procedure for",
-  titleAccent = "QHT",
+  titleAccent = "Realdense",
   titleLine2 = "Hair Transplant in India",
   description = "Scheduling your procedure in advance can be one way of ensuring a smooth surgery and good results. These are the core steps to be taken by patients:",
   steps = stepsData,

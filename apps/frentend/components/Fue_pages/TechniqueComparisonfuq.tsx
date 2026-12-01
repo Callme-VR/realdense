@@ -16,7 +16,7 @@ const comparisonData: ComparisonRow[] = [
     feature: "Extraction method",
     fue: "Individual follicular units extracted one by one",
     fut: "A thin donor strip is removed and dissected into grafts",
-    qht: "Technique depends on the clinic's specific QHT protocol",
+    qht: "Technique depends on the clinic's specific Realdense protocol",
   },
   {
     feature: "Scarring",
@@ -59,7 +59,7 @@ export interface TechniqueComparisonfuqProps {
 
 export default function TechniqueComparisonfuq({
   titlePart1 = "Compare Hair Transplant Techniques",
-  titlePart2 = "FUE vs FUT vs QHT",
+  titlePart2 = "FUE vs FUT vs Realdense",
   subtitle = "Understand the key differences before discussing your options with a specialist.",
   data = comparisonData,
 }: TechniqueComparisonfuqProps) {
@@ -140,7 +140,7 @@ export default function TechniqueComparisonfuq({
                   FUT
                 </span>
                 <span className="font-['Plus_Jakarta_Sans'] text-[16px] sm:text-[17.5px] font-extrabold text-[#001e56]">
-                  QHT
+                  Realdense
                 </span>
               </div>
 

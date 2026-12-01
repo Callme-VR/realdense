@@ -94,10 +94,10 @@ export interface RecoveryjourneryQhtProps {
 export default function Recoveryjourneryqht({
   eyebrow = "RECOVERY JOURNEY",
   titlePart1 = "Recovery Timeline & Aftercare of",
-  titlePart2 = "QHT Hair Transplant",
+  titlePart2 = "Realdense Hair Transplant",
   description = "Learn about the aftercare and the recovery timeline for ensuring proper hair growth , optimum results and smooth healing.",
   imageSrc = "/Qht_page_images/Recovery.png",
-  imageAlt = "Medical procedure and graft placement during QHT hair transplant recovery",
+  imageAlt = "Medical procedure and graft placement during Realdense hair transplant recovery",
   stages = timelineStages,
 }: RecoveryjourneryQhtProps) {
   const [activeStageIndex, setActiveStageIndex] = useState(0);

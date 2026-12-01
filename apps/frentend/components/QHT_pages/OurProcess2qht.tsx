@@ -60,7 +60,7 @@ export interface OurProcess2QhtProps {
 export default function OurProcess2Qht({
   eyebrow = "OUR PROCESS",
   titleLine1 = "Why Choose RealDense for",
-  titleLine2 = "QHT Hair Transplant",
+  titleLine2 = "Realdense Hair Transplant",
   description = "With over 15,000+ surgical procedures, RealDense has earned a reputation as one of the best hair transplant clinics in India. With a dedicated in-house surgical team, we provide support at every step of the treatment, from consultation to recovery.",
   advantageTitle = "The RealDense Advantage",
   advantageSubtitle = "Our experience, technology and personalised care ensure a smooth process and natural-looking results.",

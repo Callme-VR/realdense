@@ -22,7 +22,7 @@ const ultraPricingRows: PricingRow[] = [
     suffix: " per graft",
   },
   {
-    label: "QHT",
+    label: "Realdense",
     prefix: "Starts from ",
     amount: "₹100",
     suffix: " per graft",
@@ -66,7 +66,7 @@ export default function UltraCostOverview(
       titleLine2="Cost in india"
       paragraphs={[
         "Unlike a regular hair transplant, the cost for a complex hair transplant can go significantly up due to the complications involved. More complications require expert surgeons and advanced surgical skills.",
-        "There have been many cases of bad hair transplantation, but at QHT Clinic, such cases have been handled with great precision, all because of the 15+ years of expertise of the trained team.",
+        "There have been many cases of bad hair transplantation, but at Realdense Clinic, such cases have been handled with great precision, all because of the 15+ years of expertise of the trained team.",
       ]}
       pricingRows={ultraPricingRows}
       factorsTitleLine1="The Factors Affecting"

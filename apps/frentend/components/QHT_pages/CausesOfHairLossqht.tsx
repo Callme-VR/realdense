@@ -140,7 +140,7 @@ const defaultCauses: CauseCard[] = [
     icon: <SurgicalSkillsIcon />,
     title: "Poor surgical skills",
     description:
-      "When opting for a QHT hair transplant, always look for a reputable and trustworthy clinic. Avoid using low-cost clinics, as the damage post-treatment can be complicated due to poor handling of the issues.",
+      "When opting for a Realdense hair transplant, always look for a reputable and trustworthy clinic. Avoid using low-cost clinics, as the damage post-treatment can be complicated due to poor handling of the issues.",
   },
   {
     id: "hormonal-changes",
@@ -169,8 +169,8 @@ export interface CausesOfHairLossQhtProps {
 export default function CausesOfHairLossQht({
   eyebrow,
   titleLine1 = "Causes of Hair Loss Leading to",
-  titleLine2 = "QHT Hair Transplant",
-  subtitle = "Understanding the early causes of QHT hair transplant loss can help in identifying the underlying factors that contribute to poor graft survival rates.",
+  titleLine2 = "Realdense Hair Transplant",
+  subtitle = "Understanding the early causes of Realdense hair transplant loss can help in identifying the underlying factors that contribute to poor graft survival rates.",
   causes = defaultCauses,
 }: CausesOfHairLossQhtProps) {
   const topRow = causes.slice(0, 3);

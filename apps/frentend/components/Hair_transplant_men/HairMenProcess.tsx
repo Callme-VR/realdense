@@ -22,7 +22,7 @@ const defaultSteps: HairMenProcessStep[] = [
     step: "02",
     title: "Selection of techniques",
     description:
-      "The surgeon selects FUT, FUE, or QHT based on your individual needs.",
+      "The surgeon selects FUT, FUE, or Realdense based on your individual needs.",
     tagLine1: "Best",
     tagLine2: "Technique",
   },

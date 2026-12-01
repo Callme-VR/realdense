@@ -35,8 +35,8 @@ const countryList: CountryOption[] = [
 ];
 
 export default function QhtHero({
-  eyebrow = "QHT HAIR TRANSPLANT",
-  titleLine1 = "QHT Hair Transplant",
+  eyebrow = "REALDENSE HAIR TRANSPLANT",
+  titleLine1 = "Realdense Hair Transplant",
   titleLine2 = "Advanced Precision, Faster Recovery",
   description = "A specialised hair restoration technique using Superfine Cole Punches and SAVA implanters for precise follicle extraction and placement.",
   patientCount = "2,000+",

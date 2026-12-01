@@ -60,7 +60,7 @@ export default function UltraProcess(props: UltraProcessProps) {
       eyebrow="OUR PROCESS"
       titleLine1="Procedure used in india"
       titleLine2="For male Hair Transplant"
-      description="QHT Technique involves consultation and scalp assessment, creation of slits before the procedure, followed by extraction and implantation."
+      description="Realdense Technique involves consultation and scalp assessment, creation of slits before the procedure, followed by extraction and implantation."
       stepsList={ultraSteps}
       {...props}
     />

@@ -17,7 +17,7 @@ const servicesPart1 = [
   { label: "All Services Overview", href: "/services" },
   { label: "FUT Hair Transplant", href: "/services/fut" },
   { label: "FUE Hair Transplant", href: "/services/fue" },
-  { label: "QHT Hair Transplant", href: "/services/qht" },
+  { label: "Realdense Hair Transplant", href: "/services/qht" },
   { label: "Ultra dense Transplant", href: "/services/ultradense" },
   { label: "Crown Hair Transplant", href: "/services/crown_hair" },
 

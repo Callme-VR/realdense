@@ -166,7 +166,7 @@ const defaultCauses: CauseCard[] = [
     icon: <SocialIcon />,
     title: "Social and Professional Appearance",
     description:
-      "Celebrities trust QHT Clinic to rectify their social appearance with advanced FUE techniques.",
+      "Celebrities trust Realdense Clinic to rectify their social appearance with advanced FUE techniques.",
   },
 ];
 

@@ -213,7 +213,7 @@ export default function Footer({ hideCta = false }: FooterProps) {
                   {[
                     { name: "FUT Hair Transplant", href: "/services/fut" },
                     { name: "FUE Hair Transplant", href: "/services/fue" },
-                    { name: "QHT Hair Transplant", href: "/services/qht" },
+                    { name: "Realdense Hair Transplant", href: "/services/qht" },
                     { name: "Ultra-Dense Hair Transplant", href: "/services/ultradense" },
                     { name: "Crown Hair Transplant", href: "/services/crown_hair" },
                     { name: "Hair Transplant for Men", href: "/services/hairmen" },

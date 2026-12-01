@@ -24,7 +24,7 @@ const hairRepairSteps: HairRepairProcessStep[] = [
     step: "01",
     title: "Assessment.",
     description:
-      "Evaluation of the previous transplant by the QHT Clinic team of experts.",
+      "Evaluation of the previous transplant by the Realdense Clinic team of experts.",
     tagLine1: "Consultation &",
     tagLine2: "Assessment",
   },
@@ -40,7 +40,7 @@ const hairRepairSteps: HairRepairProcessStep[] = [
     step: "03",
     title: "Redesigning the Hairline",
     description:
-      "Experts at QHT Clinic work on a customised natural hairline by implanting grafts for a natural look.",
+      "Experts at Realdense Clinic work on a customised natural hairline by implanting grafts for a natural look.",
     tagLine1: "Natural",
     tagLine2: "Hairline",
   },

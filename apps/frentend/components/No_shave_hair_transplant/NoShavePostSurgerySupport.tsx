@@ -73,14 +73,14 @@ const defaultCards: SupportCardItem[] = [
     icon: <CalendarIcon />,
     title: "Detailed Recovery Programs",
     description:
-      "Personalized aftercare plans for QHT unshaven hair transplant patients.",
+      "Personalized aftercare plans for Realdense unshaven hair transplant patients.",
   },
   {
     id: "follow-up",
     icon: <MedicineIcon />,
     title: "Follow–Up Consultations",
     description:
-      "Personalized aftercare for unshaven QHT patients.",
+      "Personalized aftercare for unshaven Realdense patients.",
   },
   {
     id: "help-support",

@@ -197,7 +197,7 @@ export default function FuePatientResults({
   eyebrow = "PATIENT RESULTS",
   titleLine1 = "Results of",
   titleLine2 = "FUE Hair Transplant",
-  description = "At QHT Clinic, the FUE hair transplant provides long-term, natural-looking results by restoring density and providing desired hairlines. All this with visible growth within 3-4 months.",
+  description = "At Realdense Clinic, the FUE hair transplant provides long-term, natural-looking results by restoring density and providing desired hairlines. All this with visible growth within 3-4 months.",
   items = transformations,
 }: PatientResultsProps) {
   return (

@@ -24,9 +24,9 @@ const hairRepairFaqs: FAQItem[] = [
   },
   {
     id: 4,
-    question: "How is QHT better for corrective hair transplant?",
+    question: "How is Realdense better for corrective hair transplant?",
     answer:
-      "QHT utilizes micro-punches and high-magnification implanters that protect follicle integrity, reduce trauma to already scarred recipient sites, and deliver refined, natural-looking results.",
+      "Realdense utilizes micro-punches and high-magnification implanters that protect follicle integrity, reduce trauma to already scarred recipient sites, and deliver refined, natural-looking results.",
   },
 ];
 

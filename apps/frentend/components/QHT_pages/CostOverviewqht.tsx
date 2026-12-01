@@ -25,7 +25,7 @@ const defaultPricingRows: PricingRow[] = [
     suffix: " per graft",
   },
   {
-    label: "QHT",
+    label: "Realdense",
     prefix: "Starts from ",
     amount: "₹100",
     suffix: " per graft",
@@ -51,7 +51,7 @@ const defaultFactors: FactorCard[] = [
     step: "02",
     title: "Hair Restoration Techniques used",
     description:
-      "The cost for QHT varies significantly in comparison to FUE. The complexity and effectiveness of the technique may increase the cost.",
+      "The cost for Realdense varies significantly in comparison to FUE. The complexity and effectiveness of the technique may increase the cost.",
   },
   {
     step: "03",
@@ -80,15 +80,15 @@ export interface CostOverviewQhtProps {
 
 export default function CostOverviewQht({
   eyebrow = "COST OVERVIEW",
-  titleLine1 = "QHT Hair Transplant",
+  titleLine1 = "Realdense Hair Transplant",
   titleLine2 = "Cost in india",
   paragraphs = [
-    "Since the QHT technique is an enhanced version of FUE, the cost is subject to variation depending on candidacy. Unlike a regular hair transplant, the cost for a complex hair transplant can go significantly up due to the complications involved.",
-    "There have been many cases of bad hair transplantation, but at QHT Clinic, not only were such cases dealt with great precision, but also the outcomes were promising and natural-looking.",
+    "Since the Realdense technique is an enhanced version of FUE, the cost is subject to variation depending on candidacy. Unlike a regular hair transplant, the cost for a complex hair transplant can go significantly up due to the complications involved.",
+    "There have been many cases of bad hair transplantation, but at RealDense Clinic, not only were such cases dealt with great precision, but also the outcomes were promising and natural-looking.",
   ],
   pricingRows = defaultPricingRows,
   factorsTitleLine1 = "The Factors Affecting",
-  factorsTitleLine2 = "QHT Hair Transplant Cost",
+  factorsTitleLine2 = "Realdense Hair Transplant Cost",
   factors = defaultFactors,
 }: CostOverviewQhtProps) {
   return (

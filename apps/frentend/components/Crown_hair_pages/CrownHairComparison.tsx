@@ -39,7 +39,7 @@ export default function CrownHairComparison({
   titlePart1 = "Compare of",
   titlePart2 = "GFC vs PRP for Hairline Growth",
   subtitle = "GFC injections are different from the PRP injections, though both of them are non-invasive the following factors make them different from one to another:",
-  col1Title = "QHT Temple Hair Transplant",
+  col1Title = "Realdense Temple Hair Transplant",
   col2Title = "Traditional FUE",
   data = defaultComparisonData,
 }: CrownHairComparisonProps) {

@@ -19,26 +19,26 @@ export interface OverviewQhtProps {
 
 const defaultBlock1: OverviewBlockData = {
   eyebrow: "OVERVIEW",
-  titleLine1: "What is QHT",
+  titleLine1: "What is Realdense",
   titleLine2: "Hair Transplant?",
   paragraphs: [
-    "QHT hair transplant stands for QUICK HAIR TRANSPLANT, an advanced, minimally invasive FUE technique developed by the QHT clinic, prioritizing speed and precision.",
+    "Realdense hair transplant is an advanced, minimally invasive FUE technique developed by Realdense Clinic, prioritizing speed and precision.",
     "Benefits like hairline restoration, increased hair density, and overall improved appearance make it a perfect choice for achieving aesthetically natural hair.",
   ],
   imageSrc: "/Fue_page_images/fue-procedure-implement.webp",
-  imageAlt: "What is QHT Hair Transplant - Procedure and extraction",
+  imageAlt: "What is Realdense Hair Transplant - Procedure and extraction",
 };
 
 const defaultBlock2: OverviewBlockData = {
   eyebrow: "IN INDIA",
-  titleLine1: "QHT Hair Transplant",
+  titleLine1: "Realdense Hair Transplant",
   titleLine2: "in India",
   paragraphs: [
     "Baldness is a common issue in India, and the majority of the population experiences significant hair loss as early as in their 30s . Stress, poor lifestyle, and genetics are some of the contributing factors leading to early hair loss.",
-    "If you’re looking for a painless procedure offering maximum benefits with minimal downtime, QHT Hair Transplant could be your saviour.",
+    "If you’re looking for a painless procedure offering maximum benefits with minimal downtime, Realdense Hair Transplant could be your saviour.",
   ],
   imageSrc: "/Fue_page_images/Closeup-implementation.webp",
-  imageAlt: "QHT Hair Transplant in India - Microscopic follicle implantation",
+  imageAlt: "Realdense Hair Transplant in India - Microscopic follicle implantation",
 };
 
 export default function OverviewQht({
@@ -79,7 +79,7 @@ export default function OverviewQht({
             <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-[0_12px_36px_rgba(3,30,80,0.08)] bg-slate-50 transition-transform duration-300 hover:scale-[1.01]">
               <Image
                 src={b1.imageSrc || "/Fue_page_images/fue-procedure-implement.webp"}
-                alt={b1.imageAlt || "What is QHT Hair Transplant"}
+                alt={b1.imageAlt || "What is Realdense Hair Transplant"}
                 width={1534}
                 height={1431}
                 priority
@@ -98,7 +98,7 @@ export default function OverviewQht({
             <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-[0_12px_36px_rgba(3,30,80,0.08)] bg-slate-50 transition-transform duration-300 hover:scale-[1.01]">
               <Image
                 src={b2.imageSrc || "/Fue_page_images/Closeup-implementation.webp"}
-                alt={b2.imageAlt || "QHT Hair Transplant in India"}
+                alt={b2.imageAlt || "Realdense Hair Transplant in India"}
                 width={1534}
                 height={1431}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 460px"

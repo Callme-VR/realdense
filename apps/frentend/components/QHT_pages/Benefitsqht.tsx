@@ -69,8 +69,8 @@ export interface BenefitsQhtProps {
 export default function BenefitsQht({
   eyebrow = "BENEFITS",
   titleLine1 = "Benefits of",
-  titleAccent = "QHT Hair Transplant",
-  subtitle = "QHT Hair Transplant offers multiple benefits, like a realistic hairline design, speed and precision, graft preservation, and a high graft survival rate.",
+  titleAccent = "Realdense Hair Transplant",
+  subtitle = "Realdense Hair Transplant offers multiple benefits, like a realistic hairline design, speed and precision, graft preservation, and a high graft survival rate.",
   cards = benefitCards,
 }: BenefitsQhtProps) {
   return (

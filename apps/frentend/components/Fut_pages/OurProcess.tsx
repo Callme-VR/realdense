@@ -24,8 +24,8 @@ const steps: ProcessStep[] = [
     step: "02",
     title: "Selection of Techniques",
     description:
-      "The surgeon may use the strip technique (FUT) or follicle-by-follicle (FUE), or QHT (QUICK HAIR TRANSPLANT) technique, depending on your situation.",
-    tagLine1: "FUT, FUE or QHT as",
+      "The surgeon may use the strip technique (FUT), follicle-by-follicle (FUE), or the Realdense technique, depending on your situation.",
+    tagLine1: "FUT, FUE or Realdense as",
     tagLine2: "per your condition",
   },
   {

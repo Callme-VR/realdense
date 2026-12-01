@@ -13,7 +13,7 @@ const defaultSteps: NoShaveStepItem[] = [
     step: 1,
     title: "Avoid Substances",
     description:
-      "Don't take blood-thinning medications, drink alcohol, or smoke before a QHT Unshaven Hair Transplant.",
+      "Don't take blood-thinning medications, drink alcohol, or smoke before a Realdense Unshaven Hair Transplant.",
   },
   {
     step: 2,
@@ -49,7 +49,7 @@ export default function NoShaveStepProcedure({
   titleLine1 = "Procedure for",
   titleAccent = "Unshaven",
   titleLine2 = "Hair Transplant",
-  description = "Proper preparation is vital for achieving the best results and minimizing recovery time before a QHT Unshaven Hair Transplant.",
+  description = "Proper preparation is vital for achieving the best results and minimizing recovery time before a Realdense Unshaven Hair Transplant.",
   steps = defaultSteps,
 }: NoShaveStepProcedureProps) {
   return (

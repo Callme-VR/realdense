@@ -25,7 +25,7 @@ const candidates: CandidateCard[] = [
   {
     step: "03",
     title: "Thinning Crown",
-    description: "Hair thinning at Crown suitable for QHT FUE technique for optimal hair density.",
+    description: "Hair thinning at Crown suitable for Realdense FUE technique for optimal hair density.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function IdealCandidate({
   eyebrow = "IDEAL CANDIDATES",
   titleLine1 = "Who is an Ideal Candidate for",
   titleLine2 = "FUE Hair Transplant?",
-  subtitle = "The FUE hair transplant procedure at QHT Clinic is ideal for individuals experiencing hair loss who want natural-looking results and a quick recovery from a minimally invasive procedure.",
+  subtitle = "The FUE hair transplant procedure at Realdense Clinic is ideal for individuals experiencing hair loss who want natural-looking results and a quick recovery from a minimally invasive procedure.",
   cards = candidates,
   onCallbackClick,
 }: IdealCandidateProps) {

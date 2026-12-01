@@ -197,7 +197,7 @@ export default function FutPatientResults({
   eyebrow = "PATIENT RESULTS",
   titleLine1 = "Results of",
   titleLine2 = "FUT Hair Transplant",
-  description = "FUT at QHT Clinic delivers high-density, long-term, natural-looking hair restoration, particularly effective for patients with advanced baldness. Visible growth typically begins within 3 to 4 months, with full results apparent by 12–18 months after the surgery.",
+  description = "FUT at Realdense Clinic delivers high-density, long-term, natural-looking hair restoration, particularly effective for patients with advanced baldness. Visible growth typically begins within 3 to 4 months, with full results apparent by 12–18 months after the surgery.",
   items = transformations,
 }: PatientResultsProps) {
   return (

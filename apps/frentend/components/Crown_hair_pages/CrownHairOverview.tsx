@@ -11,7 +11,7 @@ const defaultBlock1: OverviewBlockData = {
   titleLine1: "What is Hair",
   titleLine2: "Crown Hair Transplant?",
   paragraphs: [
-    "A crown hair transplant restores hair density in the bald region or spots with thinner hair at the back of the scalp, also called the crown. As the crown has a spiral type of hair growth and usually encounters early hair loss. the hair restoration procedure at this site needs planning, precise techniques, and expert intervention. At QHT Clinic, experts study the level of baldness and expected hair loss to create a natural crown design for long-term",
+    "A crown hair transplant restores hair density in the bald region or spots with thinner hair at the back of the scalp, also called the crown. As the crown has a spiral type of hair growth and usually encounters early hair loss. the hair restoration procedure at this site needs planning, precise techniques, and expert intervention. At Realdense Clinic, experts study the level of baldness and expected hair loss to create a natural crown design for long-term",
   ],
   imageSrc: "/Crown_hair_images/first.webp",
   imageAlt: "What is Hair Crown Hair Transplant? - Overview and doctor procedure",

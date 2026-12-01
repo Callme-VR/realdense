@@ -23,7 +23,7 @@ const defaultSteps: HairRepairStepItem[] = [
     step: 3,
     title: "Medical Evaluation",
     description:
-      "Past transplant details, medications, and overall health of the customer are taken at QHT Clinic.",
+      "Past transplant details, medications, and overall health of the customer are taken at Realdense Clinic.",
   },
   {
     step: 4,
