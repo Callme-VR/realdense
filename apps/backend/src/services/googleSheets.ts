@@ -1,0 +1,161 @@
+import jwt from "jsonwebtoken";
+
+export interface LeadSheetPayload {
+  id: string;
+  fullName: string;
+  countryCode: string;
+  phone: string;
+  email?: string | null;
+  city?: string | null;
+  preferredDate?: string | null;
+  sourcePage?: string | null;
+  createdAt: Date;
+}
+
+export interface SheetSyncResult {
+  synced: boolean;
+  reason?: string;
+}
+
+interface CachedToken {
+  accessToken: string;
+  expiresAtMs: number;
+}
+
+const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
+const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
+
+let tokenCache: CachedToken | null = null;
+
+function getGoogleSheetsConfig() {
+  const sheetId = process.env.GOOGLE_SHEET_ID?.trim();
+  const clientEmail = process.env.GOOGLE_CLIENT_EMAIL?.trim();
+  const rawPrivateKey = process.env.GOOGLE_PRIVATE_KEY?.trim();
+  const sheetName = process.env.GOOGLE_SHEET_NAME?.trim() || "Sheet1";
+
+  if (!sheetId || !clientEmail || !rawPrivateKey) {
+    return null;
+  }
+
+  // Handle escaped "\n" sequences common in .env files
+  const privateKey = rawPrivateKey.replace(/\\n/g, "\n");
+  return { sheetId, clientEmail, privateKey, sheetName };
+}
+
+export function isGoogleSheetsConfigured(): boolean {
+  return getGoogleSheetsConfig() !== null;
+}
+
+async function getAccessToken(
+  clientEmail: string,
+  privateKey: string
+): Promise<string> {
+  const now = Date.now();
+  if (tokenCache && tokenCache.expiresAtMs - 60_000 > now) {
+    return tokenCache.accessToken;
+  }
+
+  const assertion = jwt.sign(
+    {
+      iss: clientEmail,
+      scope: SHEETS_SCOPE,
+      aud: GOOGLE_TOKEN_URL,
+    },
+    privateKey,
+    {
+      algorithm: "RS256",
+      expiresIn: "1h",
+    }
+  );
+
+  const body = new URLSearchParams({
+    grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+    assertion,
+  });
+
+  const response = await fetch(GOOGLE_TOKEN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Google OAuth token error (${response.status}): ${text}`);
+  }
+
+  const data = (await response.json()) as {
+    access_token: string;
+    expires_in?: number;
+  };
+
+  tokenCache = {
+    accessToken: data.access_token,
+    expiresAtMs: now + (data.expires_in ?? 3600) * 1000,
+  };
+
+  return data.access_token;
+}
+
+/**
+ * Formats a lead record into a flat Google Sheets row.
+ * Exported for unit testing.
+ */
+export function formatLeadRow(lead: LeadSheetPayload): string[] {
+  return [
+    lead.createdAt.toISOString(),
+    lead.id,
+    lead.fullName,
+    lead.countryCode,
+    lead.phone,
+    lead.email ?? "",
+    lead.city ?? "",
+    lead.preferredDate ?? "",
+    lead.sourcePage ?? "",
+  ];
+}
+
+/**
+ * Appends a saved lead to the configured Google Sheet.
+ * Never throws when credentials are omitted; returns { synced: false, reason } instead.
+ */
+export async function appendLeadToSheet(
+  lead: LeadSheetPayload
+): Promise<SheetSyncResult> {
+  const config = getGoogleSheetsConfig();
+  if (!config) {
+    return {
+      synced: false,
+      reason:
+        "Google Sheets env vars (GOOGLE_SHEET_ID, GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY) are not set",
+    };
+  }
+
+  const accessToken = await getAccessToken(
+    config.clientEmail,
+    config.privateKey
+  );
+
+  const range = `${config.sheetName}!A:I`;
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+    config.sheetId
+  )}/values/${encodeURIComponent(range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      values: [formatLeadRow(lead)],
+    }),
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Google Sheets append error (${response.status}): ${text}`);
+  }
+
+  return { synced: true };
+}

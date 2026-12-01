@@ -2,6 +2,8 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { prisma } from "./db/dbconfig";
+import leadsRouter from "./routes/leads";
+import { isGoogleSheetsConfigured } from "./services/googleSheets";
 
 const app = express();
 
@@ -15,7 +17,12 @@ app.get("/", (_req, res) => {
 app.get("/health", async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
-    res.json({ status: "ok", backend: "running", database: "connected" });
+    res.json({
+      status: "ok",
+      backend: "running",
+      database: "connected",
+      googleSheets: isGoogleSheetsConfigured() ? "configured" : "not_configured",
+    });
   } catch (err) {
     res.status(500).json({
       status: "error",
@@ -25,6 +32,8 @@ app.get("/health", async (_req, res) => {
     });
   }
 });
+
+app.use("/api/leads", leadsRouter);
 
 const PORT = Number(process.env.PORT) || 3001;
 
