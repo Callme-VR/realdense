@@ -25,7 +25,20 @@ interface CachedToken {
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 
+export const SHEET_HEADERS = [
+  "Created At",
+  "Lead ID",
+  "Full Name",
+  "Country Code",
+  "Phone",
+  "Email",
+  "City / Location",
+  "Preferred Consultation Date",
+  "Source Page",
+];
+
 let tokenCache: CachedToken | null = null;
+let headersVerified = false;
 
 function getGoogleSheetsConfig() {
   const sheetId = process.env.GOOGLE_SHEET_ID?.trim();
@@ -115,6 +128,43 @@ export function formatLeadRow(lead: LeadSheetPayload): string[] {
   ];
 }
 
+async function ensureSheetHeaders(
+  sheetId: string,
+  sheetName: string,
+  accessToken: string
+): Promise<void> {
+  if (headersVerified) return;
+
+  const headerRange = `${sheetName}!A1:I1`;
+  const readUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+    sheetId
+  )}/values/${encodeURIComponent(headerRange)}`;
+
+  const readRes = await fetch(readUrl, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
+  if (readRes.ok) {
+    const readData = (await readRes.json()) as { values?: string[][] };
+    const firstRow = readData.values?.[0];
+    if (!firstRow || firstRow.length === 0) {
+      const writeUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+        sheetId
+      )}/values/${encodeURIComponent(headerRange)}?valueInputOption=RAW`;
+
+      await fetch(writeUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ values: [SHEET_HEADERS] }),
+      });
+    }
+    headersVerified = true;
+  }
+}
+
 /**
  * Appends a saved lead to the configured Google Sheet.
  * Never throws when credentials are omitted; returns { synced: false, reason } instead.
@@ -135,6 +185,8 @@ export async function appendLeadToSheet(
     config.clientEmail,
     config.privateKey
   );
+
+  await ensureSheetHeaders(config.sheetId, config.sheetName, accessToken);
 
   const range = `${config.sheetName}!A:I`;
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(

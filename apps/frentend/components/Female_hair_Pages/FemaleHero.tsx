@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { User, ChevronDown, CheckCircle2 } from "lucide-react";
+import { submitLead } from "@/lib/leadsApi";
 
 export interface FemaleHeroProps {
   eyebrow?: string;
@@ -71,28 +72,37 @@ export default function FemaleHero({
     };
   }, [countryDropdownOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !phone.trim()) return;
 
     setIsSubmitting(true);
-    if (onSubmitCallback) {
-      onSubmitCallback({
+    try {
+      if (onSubmitCallback) {
+        onSubmitCallback({
+          fullName: fullName.trim(),
+          phone: phone.trim(),
+          countryCode: selectedCountry.dialCode,
+        });
+      }
+
+      await submitLead({
         fullName: fullName.trim(),
         phone: phone.trim(),
         countryCode: selectedCountry.dialCode,
       });
-    }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
       setIsSubmitted(true);
       setTimeout(() => {
         setIsSubmitted(false);
         setFullName("");
         setPhone("");
       }, 4000);
-    }, 600);
+    } catch (err) {
+      console.error("Failed to submit callback:", err);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

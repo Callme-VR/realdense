@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { submitLead } from "@/lib/leadsApi";
 import {
   User,
   Mail,
@@ -113,15 +114,32 @@ export default function GetInTouch() {
   const [countryCode, setCountryCode] = useState("+91");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg(null);
 
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      await submitLead({
+        fullName,
+        countryCode,
+        phone,
+        email,
+        city,
+        preferredDate: date,
+      });
       setSubmitted(true);
-    }, 700);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -311,6 +329,13 @@ export default function GetInTouch() {
                       className="w-full min-h-[42px] sm:min-h-[44px] pl-9.5 pr-3.5 py-2 sm:py-2.5 text-[13px] sm:text-[13.5px] rounded-full border border-[#D5E0EB] bg-white text-[#001e56] placeholder-[#94A3B8] focus:outline-none focus:border-[#00a8ff] focus:ring-1.5 focus:ring-[#00a8ff]/15 transition-all"
                     />
                   </div>
+
+                  {/* Error Notice */}
+                  {errorMsg && (
+                    <p className="text-[12px] text-red-600 text-center font-medium">
+                      {errorMsg}
+                    </p>
+                  )}
 
                   {/* Submit CTA */}
                   <button

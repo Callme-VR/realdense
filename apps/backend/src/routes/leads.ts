@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../db/dbconfig";
-import { appendLeadToSheet } from "../services/googleSheets";
+import { appendLeadToSheet, type LeadSheetPayload } from "../services/googleSheets";
 
 export const createLeadSchema = z.object({
   fullName: z.string().trim().min(2, "Full name must be at least 2 characters").max(120),
@@ -27,8 +27,8 @@ const leadsRouter = Router();
 /**
  * POST /api/leads
  * 1. Validates payload with Zod
- * 2. Stores lead in Neon PostgreSQL via Prisma
- * 3. Appends the lead row to Google Sheets (non-blocking on sheet config/errors)
+ * 2. Attempts to store lead in Neon PostgreSQL via Prisma
+ * 3. Appends the lead row to Google Sheets (even if DB is temporarily unreachable)
  */
 leadsRouter.post("/", async (req, res) => {
   const parsed = createLeadSchema.safeParse(req.body);
@@ -43,8 +43,22 @@ leadsRouter.post("/", async (req, res) => {
 
   const input = parsed.data;
 
+  let dbSaved = false;
+  let dbError: string | undefined;
+  let leadRecord: LeadSheetPayload = {
+    id: `lead_${Date.now()}`,
+    fullName: input.fullName,
+    countryCode: input.countryCode,
+    phone: input.phone,
+    email: input.email || null,
+    city: input.city || null,
+    preferredDate: input.preferredDate || null,
+    sourcePage: input.sourcePage || null,
+    createdAt: new Date(),
+  };
+
   try {
-    const lead = await prisma.lead.create({
+    leadRecord = await prisma.lead.create({
       data: {
         fullName: input.fullName,
         countryCode: input.countryCode,
@@ -55,51 +69,59 @@ leadsRouter.post("/", async (req, res) => {
         sourcePage: input.sourcePage || null,
       },
     });
+    dbSaved = true;
+  } catch (err) {
+    dbError = err instanceof Error ? err.message : String(err);
+    console.error("⚠️ Neon DB save failed, falling back to Google Sheets:", dbError);
+  }
 
-    let sheetSynced = false;
-    let sheetReason: string | undefined;
+  let sheetSynced = false;
+  let sheetReason: string | undefined;
 
-    try {
-      const sheetResult = await appendLeadToSheet(lead);
-      sheetSynced = sheetResult.synced;
-      sheetReason = sheetResult.reason;
+  try {
+    const sheetResult = await appendLeadToSheet(leadRecord);
+    sheetSynced = sheetResult.synced;
+    sheetReason = sheetResult.reason;
 
-      if (sheetSynced) {
-        await prisma.lead.update({
-          where: { id: lead.id },
-          data: { sheetSynced: true, sheetError: null },
-        });
-      } else if (sheetReason) {
-        await prisma.lead.update({
-          where: { id: lead.id },
-          data: { sheetError: sheetReason },
-        });
-      }
-    } catch (sheetErr) {
-      const message =
-        sheetErr instanceof Error ? sheetErr.message : String(sheetErr);
-      console.error("⚠️ Google Sheets sync failed (lead saved in DB):", message);
-      sheetReason = message;
-
+    if (dbSaved) {
       await prisma.lead.update({
-        where: { id: lead.id },
+        where: { id: leadRecord.id },
+        data: sheetSynced
+          ? { sheetSynced: true, sheetError: null }
+          : { sheetError: sheetReason ?? null },
+      });
+    }
+  } catch (sheetErr) {
+    const message =
+      sheetErr instanceof Error ? sheetErr.message : String(sheetErr);
+    console.error("⚠️ Google Sheets sync failed:", message);
+    sheetReason = message;
+
+    if (dbSaved) {
+      await prisma.lead.update({
+        where: { id: leadRecord.id },
         data: { sheetSynced: false, sheetError: message },
       });
     }
+  }
 
-    return res.status(201).json({
-      success: true,
-      lead: { ...lead, sheetSynced },
-      sheetSynced,
-      ...(sheetReason ? { sheetNote: sheetReason } : {}),
-    });
-  } catch (err) {
-    console.error("❌ Failed to save lead:", err);
+  if (!dbSaved && !sheetSynced) {
     return res.status(500).json({
       success: false,
-      error: "Failed to save lead",
+      error: "Failed to save lead to both database and Google Sheets",
+      ...(dbError ? { dbNote: dbError } : {}),
+      ...(sheetReason ? { sheetNote: sheetReason } : {}),
     });
   }
+
+  return res.status(201).json({
+    success: true,
+    lead: { ...leadRecord, sheetSynced },
+    dbSaved,
+    sheetSynced,
+    ...(dbError ? { dbNote: dbError } : {}),
+    ...(sheetReason ? { sheetNote: sheetReason } : {}),
+  });
 });
 
 /**
