@@ -1,5 +1,6 @@
 # 💇‍♂️ Realdense — Hair Restoration Clinic Monorepo
 
+<<<<<<< HEAD
 Welcome to the **Realdense** repository. This is a full-stack monorepo powered by **Bun**, **Turborepo**, **Next.js 16**, and **Express 5 with Google Sheets integration**.
 
 ---
@@ -11,6 +12,10 @@ Welcome to the **Realdense** repository. This is a full-stack monorepo powered b
 - **Clinic Showcase & Procedure Pages (`apps/frentend`):** Presents hair restoration treatments (FUE, FUT, Ultra-Dense, Realdense, Crown Hair, Men's, Female, Custom Hairline, Hair Repair, and No-Shave transplants), patient results, treatment cost guidance, clinic information, and FAQs across mobile and desktop screens.
 - **Patient Inquiry & Consultation Capture:** Collects consultation bookings and callback requests from the home page **Inquiry Form** (`#inquiry`), the floating **Realdense Assistant Chatbot** (quick clinic Q&A + callback requests), and consultation/hero forms across service pages.
 - **Real-Time Google Sheets Lead Sync (`apps/backend`):** Validates every form submission and appends patient details (timestamp, lead ID, name, phone, email, city, preferred date, source page, and message) directly into a configured **Google Sheet** for clinic staff follow-up without requiring a separate database.
+=======
+Welcome to the **Realdense** repository. This is a full-stack monorepo powered by **Bun**, **Turborepo**, **Next.js 16**, and **Express.js with Prisma ORM**.
+<img width="1917" height="923" alt="image" src="https://github.com/user-attachments/assets/8008f3fb-3e31-497b-b7d1-b0266cc99be0" />
+>>>>>>> f0bb90f37a4d8911e3a2fcd5a8ac4b45d31b6949
 
 ---
 
@@ -115,7 +120,6 @@ bun run test
 # Check types across the monorepo
 bun run check-types
 ```
-
 ---
 
 ## 🏗️ Production Build
