@@ -47,7 +47,7 @@ git push -u origin main
 
 ## 2A. ▲ Backend Deployment on Vercel (Recommended)
 
-`apps/backend` uses Vercel's **Zero-Config Express** support (`src/index.ts` exports `default app` cleanly without any `vercel.json` rewrite needed).
+`apps/backend` uses Vercel's **Zero-Config Express** support (`src/index.ts` exports `default app`, compiled via `tsc` to `dist/index.js` without needing `vercel.json` rewrites).
 
 ### Step-by-Step Vercel Backend Setup:
 
@@ -57,7 +57,7 @@ git push -u origin main
    - **Project Name**: `realdense-backend`
    - **Framework Preset**: `Express` *(auto-detected; or `Other`)*
    - **Root Directory**: Click **Edit** and select `apps/backend` *(⚠️ Crucial)*
-   - **Build Command**: `bun run build` *(runs `tsc --noEmit`)*
+   - **Build Command**: `bun run build` *(runs `tsc` -> `dist/index.js`)*
    - **Install Command**: `bun install`
 4. **Set Environment Variables**:
    In the Vercel project **Settings ➔ Environment Variables**, add:
@@ -128,7 +128,7 @@ Deploy `apps/frentend` as a second project on [Vercel.com](https://vercel.com).
 | Service | Component | Source Location | Host Provider | Build Command | Start / Entry |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Frontend** | Next.js 16 Web App | `apps/frentend` | **Vercel** | `next build` | `next start` |
-| **Backend** | Express + Google Sheets API | `apps/backend` | **Vercel** (or **Render**) | `bun run build` (`tsc --noEmit`) | `src/index.ts` (Vercel Express) / `bun src/index.ts` (Render) |
+| **Backend** | Express + Google Sheets API | `apps/backend` | **Vercel** (or **Render**) | `bun run build` (`tsc`) | `dist/index.js` (Vercel Express) / `bun src/index.ts` (Render) |
 | **Storage** | Lead Records | Google Sheets | **Google Workspace** | N/A | N/A |
 | **Repository**| Monorepo | Entire Folder | **GitHub** | N/A | N/A |
 

@@ -1,12 +1,12 @@
 /// <reference types="bun" />
 import { describe, expect, it } from "bun:test";
-import { createLeadSchema } from "../../routes/leads";
+import { createLeadSchema } from "../../routes/leads.js";
 import {
   appendLeadToSheet,
   formatLeadRow,
   isGoogleSheetsConfigured,
   listLeadsFromSheet,
-} from "../../services/googleSheets";
+} from "../../services/googleSheets.js";
 
 describe("createLeadSchema", () => {
   it("accepts minimal hero callback payload with default country code", () => {

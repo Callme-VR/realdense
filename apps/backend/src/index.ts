@@ -1,8 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import leadsRouter from "./routes/leads";
-import { isGoogleSheetsConfigured } from "./services/googleSheets";
+import leadsRouter from "./routes/leads.js";
+import { isGoogleSheetsConfigured } from "./services/googleSheets.js";
 
 const app = express();
 
