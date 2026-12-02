@@ -53,7 +53,11 @@ const reviewsData: PatientReview[] = [
   },
 ];
 
-export default function PatientReviews() {
+export default function PatientReviews({
+  hideViewAll = false,
+}: {
+  hideViewAll?: boolean;
+}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -356,15 +360,17 @@ export default function PatientReviews() {
           </div>
 
           {/* View All Reviews Link */}
-          <Link
-            href="/results"
-            className="group inline-flex items-center gap-1.5 text-[14px] max-sm:text-[13px] font-bold text-[#001e56] hover:text-[#00a8ff] transition-colors mt-1 max-sm:mt-0.5"
-          >
-            <span>View all reviews</span>
-            <span className="transition-transform group-hover:translate-x-1">
-              &rarr;
-            </span>
-          </Link>
+          {!hideViewAll && (
+            <Link
+              href="/results"
+              className="group inline-flex items-center gap-1.5 text-[14px] max-sm:text-[13px] font-bold text-[#001e56] hover:text-[#00a8ff] transition-colors mt-1 max-sm:mt-0.5"
+            >
+              <span>View all reviews</span>
+              <span className="transition-transform group-hover:translate-x-1">
+                &rarr;
+              </span>
+            </Link>
+          )}
         </div>
       </div>
     </section>
