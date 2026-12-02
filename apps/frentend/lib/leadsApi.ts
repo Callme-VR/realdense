@@ -15,9 +15,11 @@ export interface CreateLeadResponse {
   error?: string;
 }
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ||
-  "http://localhost:3001";
+const API_BASE_URL = (
+  process.env.API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:3001"
+).replace(/\/+$/, "");
 
 /**
  * Submits a patient lead or consultation form to the Express backend,

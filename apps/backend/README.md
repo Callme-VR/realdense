@@ -1,15 +1,13 @@
-# backend
+# Realdense Backend
 
-To install dependencies:
+Express + Google Sheets API backend for Realdense lead capture.
+
+## Scripts
 
 ```bash
 bun install
+bun run dev         # Start local dev server with watch mode
+bun run build       # Compile TypeScript to dist/
+bun run check-types # Type-check without emitting
+bun run test        # Run unit tests
 ```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.4. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.

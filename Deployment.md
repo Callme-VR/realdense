@@ -109,7 +109,7 @@ Deploy `apps/frentend` as a second project on [Vercel.com](https://vercel.com).
 4. **Set Environment Variables**:
    | Key | Value | Description |
    | :--- | :--- | :--- |
-   | `NEXT_PUBLIC_API_URL` | `https://realdense-backend.vercel.app` | Your deployed backend URL (Vercel or Render, without a trailing `/`) |
+   | `API_URL` | `https://realdense-backend.vercel.app` | Your deployed backend URL (Vercel or Render, without a trailing `/`; `NEXT_PUBLIC_API_URL` also works as fallback) |
 5. **Deploy**: Click **Deploy**.
    - Once deployed, copy your frontend URL (e.g., `https://realdense-frontend.vercel.app`) and update `FRONTEND_URL` in your backend Vercel/Render project settings, then redeploy the backend if you added `FRONTEND_URL`.
 
@@ -141,4 +141,4 @@ Deploy `apps/frentend` as a second project on [Vercel.com](https://vercel.com).
 2. **Root Directory Not Selected**:
    - Always specify `apps/backend` for the backend Vercel/Render project and `apps/frentend` for the frontend Vercel project.
 3. **Mixed Content / CORS error**:
-   - Ensure `NEXT_PUBLIC_API_URL` on Vercel uses `https://` without a trailing slash, and include your frontend domain in `FRONTEND_URL` on the backend.
+   - Ensure `API_URL` on Vercel uses `https://` without a trailing slash, and include your frontend domain in `FRONTEND_URL` on the backend.
