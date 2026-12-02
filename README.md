@@ -10,7 +10,6 @@
 =======
 Welcome to the **Realdense** repository. This is a full-stack monorepo powered by **Bun**, **Turborepo**, **Next.js 16**, and **Express.js with Prisma ORM**.
 <img width="1917" height="923" alt="image" src="https://github.com/user-attachments/assets/8008f3fb-3e31-497b-b7d1-b0266cc99be0" />
->>>>>>> f0bb90f37a4d8911e3a2fcd5a8ac4b45d31b6949
 
 ---
 
