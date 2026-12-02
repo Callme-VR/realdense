@@ -20,7 +20,7 @@ describe("createLeadSchema", () => {
     }
   });
 
-  it("accepts full GetInTouch payload", () => {
+  it("accepts full GetInTouch and Inquiry payload with optional message", () => {
     const result = createLeadSchema.safeParse({
       fullName: "Priya Verma",
       countryCode: "+91",
@@ -28,7 +28,21 @@ describe("createLeadSchema", () => {
       email: "priya@example.com",
       city: "Delhi",
       preferredDate: "2026-12-15",
-      sourcePage: "/services/qht",
+      sourcePage: "/#inquiry",
+      message: "Looking for ultra-dense transplant pricing.",
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  it("accepts Inquiry Form payload with optional message", () => {
+    const result = createLeadSchema.safeParse({
+      fullName: "Aarav Mehta",
+      countryCode: "+91",
+      phone: "9876543210",
+      email: "aarav@example.com",
+      message: "Looking for Ultra-Dense hair transplant details.",
+      sourcePage: "/#inquiry",
     });
 
     expect(result.success).toBe(true);

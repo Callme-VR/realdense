@@ -6,6 +6,7 @@ export interface CreateLeadInput {
   city?: string;
   preferredDate?: string;
   sourcePage?: string;
+  message?: string;
 }
 
 export interface CreateLeadResponse {
@@ -41,6 +42,7 @@ export async function submitLead(
       city: payload.city?.trim() || "",
       preferredDate: payload.preferredDate?.trim() || "",
       sourcePage: sourcePage || "",
+      message: payload.message?.trim() || "",
     }),
   });
 

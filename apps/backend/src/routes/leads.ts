@@ -20,6 +20,7 @@ export const createLeadSchema = z.object({
   city: z.string().trim().max(80).optional().or(z.literal("")),
   preferredDate: z.string().trim().max(40).optional().or(z.literal("")),
   sourcePage: z.string().trim().max(200).optional().or(z.literal("")),
+  message: z.string().trim().max(1000).optional().or(z.literal("")),
 });
 
 const leadsRouter = Router();
@@ -42,6 +43,9 @@ leadsRouter.post("/", async (req, res) => {
   }
 
   const input = parsed.data;
+  const formattedSourcePage = input.message
+    ? `${input.sourcePage || "/"} | Msg: ${input.message}`
+    : input.sourcePage || null;
 
   let dbSaved = false;
   let dbError: string | undefined;
@@ -53,7 +57,7 @@ leadsRouter.post("/", async (req, res) => {
     email: input.email || null,
     city: input.city || null,
     preferredDate: input.preferredDate || null,
-    sourcePage: input.sourcePage || null,
+    sourcePage: formattedSourcePage,
     createdAt: new Date(),
   };
 
@@ -66,7 +70,7 @@ leadsRouter.post("/", async (req, res) => {
         email: input.email || null,
         city: input.city || null,
         preferredDate: input.preferredDate || null,
-        sourcePage: input.sourcePage || null,
+        sourcePage: formattedSourcePage,
       },
     });
     dbSaved = true;

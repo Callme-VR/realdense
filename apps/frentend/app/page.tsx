@@ -10,6 +10,8 @@ import OurServices from "@/components/Home_pages/OurServices";
 import TransparentPricing from "@/components/Home_pages/TransparentPricing";
 import PatientReviews from "@/components/Home_pages/PatientReviews";
 import FAQSection from "@/components/FAQSection";
+import InquirySection from "@/components/Home_pages/InquirySection";
+import ChatbotWidget from "@/components/Home_pages/ChatbotWidget";
 import Footer from "@/components/Footer";
 
 export default function Page() {
@@ -30,9 +32,9 @@ export default function Page() {
       <TransparentPricing />
       <PatientReviews />
       <FAQSection />
+      <InquirySection />
       <Footer />
+      <ChatbotWidget />
     </div>
   );
 }
-
-
