@@ -1,6 +1,6 @@
 # Realdense Monorepo — Deployment Guide
 
-This guide provides step-by-step instructions on how to publish the **Realdense** codebase to **GitHub**, deploy the Express & Prisma backend to **Render**, and deploy the Next.js 16 frontend to **Vercel**.
+This guide provides step-by-step instructions on how to publish the **Realdense** codebase to **GitHub**, deploy the Express + Google Sheets backend to **Vercel** (or **Render**), and deploy the Next.js 16 frontend to **Vercel**.
 
 ---
 
@@ -8,8 +8,8 @@ This guide provides step-by-step instructions on how to publish the **Realdense*
 
 - **Repository**: Monorepo (Turbo + Bun Workspaces)
 - **Frontend (`apps/frentend`)**: Next.js 16 (React 19, TailwindCSS v4) ➔ Deployed on **Vercel**
-- **Backend (`apps/backend`)**: Express.js + Prisma ORM (PostgreSQL/Neon) ➔ Deployed on **Render**
-- **Database**: PostgreSQL (Neon Cloud DB)
+- **Backend (`apps/backend`)**: Express.js + Google Sheets API ➔ Deployed on **Vercel Serverless** (or **Render**)
+- **Lead Storage**: Google Sheets (via Google Service Account OAuth2 JWT)
 
 ---
 
@@ -26,7 +26,7 @@ git status
 git add .
 
 # Commit changes
-git commit -m "feat: setup full-stack deployment configuration"
+git commit -m "feat: configure Google Sheets backend and Vercel deployment"
 ```
 
 ### Step 2: Push to GitHub
@@ -45,118 +45,100 @@ git push -u origin main
 
 ---
 
-## 2. 🚀 Backend Deployment on Render
+## 2A. ▲ Backend Deployment on Vercel (Recommended)
 
-Deploy `apps/backend` as a **Web Service** on [Render.com](https://render.com).
+`apps/backend` includes `api/index.ts` and `vercel.json` so it runs as a Vercel Serverless Function.
 
-### Step-by-Step Render Setup:
+### Step-by-Step Vercel Backend Setup:
 
-1. **Sign in to Render**: Log in at [dashboard.render.com](https://dashboard.render.com/).
-2. **Create New Web Service**: Click **New +** ➔ Select **Web Service**.
-3. **Connect Repository**: Choose your `Realdense` GitHub repository.
-4. **Configure Web Service Settings**:
-   - **Name**: `realdense-backend` (or your choice)
-   - **Region**: Choose closest to your database (e.g., *Singapore* or *Frankfurt*)
-   - **Branch**: `main`
-   - **Root Directory**: `apps/backend`  *(⚠️ Important for monorepo)*
-   - **Runtime**: `Node` (or `Bun` if enabled)
-   - **Build Command**:
-     ```bash
-     bun install && bunx prisma generate
-     ```
-     *(or if using npm/pnpm: `npm install && npx prisma generate`)*
-   - **Start Command**:
-     ```bash
-     bun src/index.ts
-     ```
-     *(or `npx tsx src/index.ts`)*
-
-5. **Set Environment Variables**:
-   In the Render dashboard under **Environment Variables**, add:
+1. **Log in to Vercel**: Go to [vercel.com](https://vercel.com/) and log in with GitHub.
+2. **Add New Project**: Click **Add New...** ➔ Select **Project** and import your `Realdense` repository.
+3. **Configure Project Settings**:
+   - **Project Name**: `realdense-backend`
+   - **Framework Preset**: `Other`
+   - **Root Directory**: Click **Edit** and select `apps/backend` *(⚠️ Crucial)*
+   - **Build Command**: `bun run build` *(runs `tsc --noEmit`)*
+   - **Install Command**: `bun install`
+4. **Set Environment Variables**:
+   In the Vercel project **Settings ➔ Environment Variables**, add:
    | Key | Value / Example | Description |
    | :--- | :--- | :--- |
-   | `DATABASE_URL` | `postgresql://neondb_owner:...@ep-...aws.neon.tech/neondb?sslmode=verify-full` | Your Neon PostgreSQL Connection String |
-   | `PORT` | `3001` (Render automatically overrides this) | Backend Server Port |
-   | `NODE_ENV` | `production` | Environment mode |
+   | `GOOGLE_SHEET_ID` | `1AbC...` | Your Google Spreadsheet ID |
+   | `GOOGLE_CLIENT_EMAIL` | `...@...iam.gserviceaccount.com` | Google Service Account client email |
+   | `GOOGLE_PRIVATE_KEY` | `"-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"` | Google Service Account private key |
+   | `GOOGLE_SHEET_NAME` | `Sheet1` | Target sheet tab name |
+   | `FRONTEND_URL` | `https://realdense-frontend.vercel.app` | Your deployed frontend URL for CORS *(comma-separated if multiple)* |
+5. **Deploy & Verify**:
+   - Click **Deploy**.
+   - Visit `https://<your-backend>.vercel.app/health` to confirm `backend: "running"` and `googleSheets: "configured"`.
 
-6. **Health Check Path**:
-   - Under **Advanced Settings**, set **Health Check Path** to `/health`.
-   - The backend includes a pre-configured `GET /health` endpoint that checks database connection.
+---
 
-7. **Deploy**: Click **Create Web Service**.
-   - Render will build and deploy your service.
-   - Note your backend URL (e.g., `https://realdense-backend.onrender.com`).
+## 2B. 🚀 Alternative: Backend Deployment on Render
+
+If you prefer a dedicated persistent server instead of Vercel serverless, deploy `apps/backend` as a **Web Service** on [Render.com](https://render.com).
+
+1. **Create New Web Service**: Click **New +** ➔ Select **Web Service** and connect your `Realdense` repo.
+2. **Configure Web Service Settings**:
+   - **Name**: `realdense-backend`
+   - **Region**: Choose closest to your clinic / Google region (e.g., *Singapore*)
+   - **Branch**: `main`
+   - **Root Directory**: `apps/backend`
+   - **Build Command**: `bun install`
+   - **Start Command**: `bun src/index.ts`
+3. **Environment Variables**: Add `GOOGLE_SHEET_ID`, `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_SHEET_NAME`, and `FRONTEND_URL` (plus `NODE_ENV=production`).
+4. **Health Check Path**: Set **Health Check Path** to `/health`.
 
 ---
 
 ## 3. 🌐 Frontend Deployment on Vercel
 
-Deploy `apps/frentend` to [Vercel.com](https://vercel.com).
+Deploy `apps/frentend` as a second project on [Vercel.com](https://vercel.com).
 
-### Step-by-Step Vercel Setup:
+### Step-by-Step Vercel Frontend Setup:
 
-1. **Log in to Vercel**: Go to [vercel.com](https://vercel.com/) and log in with GitHub.
-2. **Add New Project**: Click **Add New...** ➔ Select **Project**.
-3. **Import Repository**: Select your `Realdense` GitHub repository.
-4. **Configure Project Settings**:
+1. **Add New Project**: Click **Add New...** ➔ Select **Project** and import the same `Realdense` repository.
+2. **Configure Project Settings**:
    - **Project Name**: `realdense-frontend`
    - **Framework Preset**: `Next.js`
-   - **Root Directory**: Click **Edit** and select `apps/frentend`  *(⚠️ Crucial)*
-
-5. **Build & Output Settings**:
+   - **Root Directory**: Click **Edit** and select `apps/frentend` *(⚠️ Crucial)*
+3. **Build & Output Settings**:
    - **Build Command**: `next build` (or leave default)
    - **Output Directory**: `.next` (default)
-   - **Install Command**: `bun install` (Vercel automatically detects Bun / npm)
-
-6. **Set Environment Variables**:
-   Add environment variables required by your Next.js app:
+   - **Install Command**: `bun install`
+4. **Set Environment Variables**:
    | Key | Value | Description |
    | :--- | :--- | :--- |
-   | `NEXT_PUBLIC_API_URL` | `https://realdense-backend.onrender.com` | Your deployed Render backend URL |
-
-7. **Deploy**: Click **Deploy**.
-   - Vercel will compile Next.js and generate your production URL (e.g., `https://realdense-frontend.vercel.app`).
+   | `NEXT_PUBLIC_API_URL` | `https://realdense-backend.vercel.app` | Your deployed backend URL (Vercel or Render, without a trailing `/`) |
+5. **Deploy**: Click **Deploy**.
+   - Once deployed, copy your frontend URL (e.g., `https://realdense-frontend.vercel.app`) and update `FRONTEND_URL` in your backend Vercel/Render project settings, then redeploy the backend if you added `FRONTEND_URL`.
 
 ---
 
-## 4. 🔄 CORS Configuration (Backend & Frontend Integration)
+## 4. 🔄 CORS Configuration
 
-Ensure your backend allows cross-origin requests from your Vercel frontend URL.
-
-In `apps/backend/src/index.ts`:
-```typescript
-import cors from "cors";
-
-app.use(
-  cors({
-    origin: [
-      "http://localhost:3000",
-      "https://realdense-frontend.vercel.app", // Your Vercel frontend URL
-      process.env.FRONTEND_URL || "",
-    ].filter(Boolean),
-    credentials: true,
-  })
-);
-```
+`apps/backend/src/index.ts` reads `FRONTEND_URL` automatically:
+- When `FRONTEND_URL` is set (comma-separated URLs supported), CORS allows `http://localhost:3000` plus those origins.
+- When `FRONTEND_URL` is omitted, CORS allows all origins (useful for preview URLs before setting a custom domain).
 
 ---
 
 ## 🛠️ Summary & Quick Reference
 
-| Service | Component | Source Location | Host Provider | Build Command | Start Command |
+| Service | Component | Source Location | Host Provider | Build Command | Start / Entry |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Frontend** | Next.js 16 Web App | `apps/frentend` | **Vercel** | `next build` | `next start` |
-| **Backend** | Express + Prisma API | `apps/backend` | **Render** | `bun install && bunx prisma generate` | `bun src/index.ts` |
-| **Database** | PostgreSQL | Cloud (Neon) | **Neon.tech** | N/A | N/A |
+| **Backend** | Express + Google Sheets API | `apps/backend` | **Vercel** (or **Render**) | `bun run build` (`tsc --noEmit`) | `api/index.ts` (Vercel) / `bun src/index.ts` (Render) |
+| **Storage** | Lead Records | Google Sheets | **Google Workspace** | N/A | N/A |
 | **Repository**| Monorepo | Entire Folder | **GitHub** | N/A | N/A |
 
 ---
 
 ## ⚡ Deployment Troubleshooting
 
-1. **Prisma Client not found error on Render**:
-   - Make sure `bunx prisma generate` is included in the Render **Build Command**.
+1. **`googleSheets: "not_configured"` on `/health`**:
+   - Confirm `GOOGLE_SHEET_ID`, `GOOGLE_CLIENT_EMAIL`, and `GOOGLE_PRIVATE_KEY` are all set in your backend environment variables, and that the spreadsheet is shared as **Editor** with `GOOGLE_CLIENT_EMAIL`.
 2. **Root Directory Not Selected**:
-   - Always specify `apps/backend` for Render and `apps/frentend` for Vercel in project settings.
+   - Always specify `apps/backend` for the backend Vercel/Render project and `apps/frentend` for the frontend Vercel project.
 3. **Mixed Content / CORS error**:
-   - Ensure `NEXT_PUBLIC_API_URL` on Vercel uses `https://` (e.g. `https://realdense-backend.onrender.com`).
+   - Ensure `NEXT_PUBLIC_API_URL` on Vercel uses `https://` without a trailing slash, and include your frontend domain in `FRONTEND_URL` on the backend.

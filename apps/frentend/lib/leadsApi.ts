@@ -11,7 +11,6 @@ export interface CreateLeadInput {
 
 export interface CreateLeadResponse {
   success: boolean;
-  dbSaved?: boolean;
   sheetSynced?: boolean;
   error?: string;
 }
@@ -22,7 +21,7 @@ const API_BASE_URL =
 
 /**
  * Submits a patient lead or consultation form to the Express backend,
- * which saves to Neon PostgreSQL and appends to Google Sheets.
+ * which syncs the lead row directly to Google Sheets.
  */
 export async function submitLead(
   payload: CreateLeadInput

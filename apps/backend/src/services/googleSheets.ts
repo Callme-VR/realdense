@@ -17,6 +17,18 @@ export interface SheetSyncResult {
   reason?: string;
 }
 
+export interface SheetLeadRow {
+  createdAt: string;
+  id: string;
+  fullName: string;
+  countryCode: string;
+  phone: string;
+  email: string;
+  city: string;
+  preferredDate: string;
+  sourcePage: string;
+}
+
 interface CachedToken {
   accessToken: string;
   expiresAtMs: number;
@@ -166,8 +178,8 @@ async function ensureSheetHeaders(
 }
 
 /**
- * Appends a saved lead to the configured Google Sheet.
- * Never throws when credentials are omitted; returns { synced: false, reason } instead.
+ * Appends a lead record to the configured Google Sheet.
+ * Returns { synced: false, reason } when credentials are omitted.
  */
 export async function appendLeadToSheet(
   lead: LeadSheetPayload
@@ -210,4 +222,53 @@ export async function appendLeadToSheet(
   }
 
   return { synced: true };
+}
+
+/**
+ * Reads the most recent leads directly from the configured Google Sheet.
+ */
+export async function listLeadsFromSheet(limit = 50): Promise<SheetLeadRow[]> {
+  const config = getGoogleSheetsConfig();
+  if (!config) {
+    throw new Error(
+      "Google Sheets env vars (GOOGLE_SHEET_ID, GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY) are not set"
+    );
+  }
+
+  const accessToken = await getAccessToken(
+    config.clientEmail,
+    config.privateKey
+  );
+
+  const range = `${config.sheetName}!A2:I`;
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+    config.sheetId
+  )}/values/${encodeURIComponent(range)}`;
+
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Google Sheets read error (${response.status}): ${text}`);
+  }
+
+  const data = (await response.json()) as { values?: string[][] };
+  const rows = data.values ?? [];
+
+  return rows
+    .slice(-limit)
+    .reverse()
+    .map((cols) => ({
+      createdAt: cols[0] ?? "",
+      id: cols[1] ?? "",
+      fullName: cols[2] ?? "",
+      countryCode: cols[3] ?? "",
+      phone: cols[4] ?? "",
+      email: cols[5] ?? "",
+      city: cols[6] ?? "",
+      preferredDate: cols[7] ?? "",
+      sourcePage: cols[8] ?? "",
+    }));
 }

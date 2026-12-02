@@ -1,48 +1,53 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import { prisma } from "./db/dbconfig";
 import leadsRouter from "./routes/leads";
 import { isGoogleSheetsConfigured } from "./services/googleSheets";
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors(
+    allowedOrigins.length > 0
+      ? {
+          origin: ["http://localhost:3000", ...allowedOrigins],
+          credentials: true,
+        }
+      : undefined
+  )
+);
 app.use(express.json());
 
 app.get("/", (_req, res) => {
   res.json({ message: "Realdense backend is running" });
 });
 
-app.get("/health", async (_req, res) => {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    res.json({
-      status: "ok",
-      backend: "running",
-      database: "connected",
-      googleSheets: isGoogleSheetsConfigured() ? "configured" : "not_configured",
-    });
-  } catch (err) {
-    res.status(500).json({
-      status: "error",
-      backend: "running",
-      database: "disconnected",
-      error: err instanceof Error ? err.message : String(err),
-    });
-  }
+app.get("/health", (_req, res) => {
+  const configured = isGoogleSheetsConfigured();
+  const status = configured ? 200 : 503;
+
+  res.status(status).json({
+    status: configured ? "ok" : "error",
+    backend: "running",
+    storage: "google_sheets",
+    googleSheets: configured ? "configured" : "not_configured",
+  });
 });
 
 app.use("/api/leads", leadsRouter);
 
 const PORT = Number(process.env.PORT) || 3001;
 
-async function start() {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    console.log("✅ Database connected");
-  } catch (err) {
-    console.error("❌ Database connection failed:", err);
+function start() {
+  if (isGoogleSheetsConfigured()) {
+    console.log("✅ Google Sheets integration configured");
+  } else {
+    console.warn("⚠️ Google Sheets env vars are missing");
   }
 
   app.listen(PORT, () => {
@@ -50,9 +55,8 @@ async function start() {
   });
 }
 
-start();
+if (!process.env.VERCEL) {
+  start();
+}
 
-process.on("SIGINT", async () => {
-  await prisma.$disconnect();
-  process.exit(0);
-});
+export default app;

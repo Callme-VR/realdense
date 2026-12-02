@@ -5,6 +5,7 @@ import {
   appendLeadToSheet,
   formatLeadRow,
   isGoogleSheetsConfigured,
+  listLeadsFromSheet,
 } from "../../services/googleSheets";
 
 describe("createLeadSchema", () => {
@@ -107,6 +108,8 @@ describe("googleSheets service", () => {
 
     expect(result.synced).toBe(false);
     expect(result.reason).toBeDefined();
+
+    await expect(listLeadsFromSheet()).rejects.toThrow();
 
     if (prevId !== undefined) process.env.GOOGLE_SHEET_ID = prevId;
     if (prevEmail !== undefined) process.env.GOOGLE_CLIENT_EMAIL = prevEmail;
