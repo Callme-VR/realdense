@@ -1,10 +1,5 @@
-# 💇‍♂️ Realdense — Hair Restoration Clinic Monorepo
-
-<<<<<<< HEAD
-Welcome to the **Realdense** repository. This is a full-stack monorepo powered by **Bun**, **Turborepo**, **Next.js 16**, and **Express 5 with Google Sheets integration**.
-
+# 💇‍♂️ Realdense — Hair Restoration Clinic Applications
 ---
-
 ## 🎯 What This Product Does
 
 **Realdense** is the web platform and lead-capture system for **Realdense Hair Restoration Clinic**:
