@@ -39,7 +39,7 @@ const patientCards: PatientCard[] = [
   {
     id: "abhishek",
     name: "Abhishek P",
-    imageSrc: "/images/hero/patient-abhishek.webp",
+    imageSrc: "/images/hero/newP.webp",
     isCenter: true,
     widthClass: "w-[23%] max-w-[275px]",
     scaleClass: "scale-100 sm:scale-105 hover:scale-[1.07]",
