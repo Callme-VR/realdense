@@ -73,7 +73,7 @@ const mobileHeroCards = [
   {
     id: "abhishek",
     name: "Abhishek P",
-    imageSrc: "/images/hero/patient-abhishek.webp",
+    imageSrc: "/images/hero/newP.webp",
   },
   {
     id: "deepak",
