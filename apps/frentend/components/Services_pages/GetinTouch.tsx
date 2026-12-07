@@ -7,11 +7,11 @@ import {
   User,
   Mail,
   MapPin,
-  Calendar,
   Lock,
   CheckCircle2,
   ChevronDown,
 } from "lucide-react";
+import ISTDatePicker from "./ISTDatePicker";
 
 interface BadgeItem {
   id: string;
@@ -312,23 +312,12 @@ export default function GetInTouch() {
                     />
                   </div>
 
-                  {/* Preferred consultation date (Optional) */}
-                  <div className="relative flex items-center">
-                    <div className="absolute left-3.5 pointer-events-none text-[#94A3B8]">
-                      <Calendar className="w-3.5 h-3.5" />
-                    </div>
-                    <input
-                      type="text"
-                      onFocus={(e) => (e.target.type = "date")}
-                      onBlur={(e) => {
-                        if (!e.target.value) e.target.type = "text";
-                      }}
-                      value={date}
-                      onChange={(e) => setDate(e.target.value)}
-                      placeholder="Preferred consultation date (Optional)"
-                      className="w-full min-h-[42px] sm:min-h-[44px] pl-9.5 pr-3.5 py-2 sm:py-2.5 text-[13px] sm:text-[13.5px] rounded-full border border-[#D5E0EB] bg-white text-[#001e56] placeholder-[#94A3B8] focus:outline-none focus:border-[#00a8ff] focus:ring-1.5 focus:ring-[#00a8ff]/15 transition-all"
-                    />
-                  </div>
+                  {/* Preferred consultation date (Optional - Indian Standard Time DD/MM/YYYY) */}
+                  <ISTDatePicker
+                    value={date}
+                    onChange={setDate}
+                    placeholder="Preferred consultation date (Optional)"
+                  />
 
                   {/* Error Notice */}
                   {errorMsg && (

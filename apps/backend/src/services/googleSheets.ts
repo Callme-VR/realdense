@@ -123,12 +123,27 @@ async function getAccessToken(
 }
 
 /**
+ * Formats a Date into Indian Standard Time (Asia/Kolkata, UTC+05:30)
+ * as DD/MM/YYYY, HH:MM:SS IST.
+ */
+export function formatISTTimestamp(date: Date): string {
+  const ist = new Date(date.getTime() + 330 * 60 * 1000);
+  const dd = String(ist.getUTCDate()).padStart(2, "0");
+  const mm = String(ist.getUTCMonth() + 1).padStart(2, "0");
+  const yyyy = ist.getUTCFullYear();
+  const hh = String(ist.getUTCHours()).padStart(2, "0");
+  const min = String(ist.getUTCMinutes()).padStart(2, "0");
+  const ss = String(ist.getUTCSeconds()).padStart(2, "0");
+  return `${dd}/${mm}/${yyyy}, ${hh}:${min}:${ss} IST`;
+}
+
+/**
  * Formats a lead record into a flat Google Sheets row.
  * Exported for unit testing.
  */
 export function formatLeadRow(lead: LeadSheetPayload): string[] {
   return [
-    lead.createdAt.toISOString(),
+    formatISTTimestamp(lead.createdAt),
     lead.id,
     lead.fullName,
     lead.countryCode,

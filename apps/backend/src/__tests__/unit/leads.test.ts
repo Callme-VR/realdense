@@ -75,7 +75,7 @@ describe("googleSheets service", () => {
     });
 
     expect(row).toEqual([
-      "2026-12-01T10:00:00.000Z",
+      "01/12/2026, 15:30:00 IST",
       "lead_123",
       "Amit Kumar",
       "+91",
