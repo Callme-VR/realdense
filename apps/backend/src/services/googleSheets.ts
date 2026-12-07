@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { logger } from "../utils/logger.js";
 
 export interface LeadSheetPayload {
   id: string;
@@ -52,6 +53,17 @@ export const SHEET_HEADERS = [
 let tokenCache: CachedToken | null = null;
 let headersVerified = false;
 
+/**
+ * Returns the list of required Google Sheets environment variables that are unset.
+ */
+export function getMissingGoogleSheetsEnvVars(): string[] {
+  const missing: string[] = [];
+  if (!process.env.GOOGLE_SHEET_ID?.trim()) missing.push("GOOGLE_SHEET_ID");
+  if (!process.env.GOOGLE_CLIENT_EMAIL?.trim()) missing.push("GOOGLE_CLIENT_EMAIL");
+  if (!process.env.GOOGLE_PRIVATE_KEY?.trim()) missing.push("GOOGLE_PRIVATE_KEY");
+  return missing;
+}
+
 function getGoogleSheetsConfig() {
   const sheetId = process.env.GOOGLE_SHEET_ID?.trim();
   const clientEmail = process.env.GOOGLE_CLIENT_EMAIL?.trim();
@@ -80,18 +92,30 @@ async function getAccessToken(
     return tokenCache.accessToken;
   }
 
-  const assertion = jwt.sign(
-    {
-      iss: clientEmail,
-      scope: SHEETS_SCOPE,
-      aud: GOOGLE_TOKEN_URL,
-    },
-    privateKey,
-    {
-      algorithm: "RS256",
-      expiresIn: "1h",
-    }
-  );
+  let assertion: string;
+  try {
+    assertion = jwt.sign(
+      {
+        iss: clientEmail,
+        scope: SHEETS_SCOPE,
+        aud: GOOGLE_TOKEN_URL,
+      },
+      privateKey,
+      {
+        algorithm: "RS256",
+        expiresIn: "1h",
+      }
+    );
+  } catch (err) {
+    logger.error("Failed to sign Google Service Account JWT", err, {
+      clientEmail,
+    });
+    throw new Error(
+      `Invalid Google Service Account private key: ${
+        err instanceof Error ? err.message : String(err)
+      }`
+    );
+  }
 
   const body = new URLSearchParams({
     grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
@@ -106,6 +130,11 @@ async function getAccessToken(
 
   if (!response.ok) {
     const text = await response.text();
+    logger.error("Google OAuth token exchange failed", undefined, {
+      status: response.status,
+      responseBody: text,
+      clientEmail,
+    });
     throw new Error(`Google OAuth token error (${response.status}): ${text}`);
   }
 
@@ -171,25 +200,43 @@ async function ensureSheetHeaders(
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
-  if (readRes.ok) {
-    const readData = (await readRes.json()) as { values?: string[][] };
-    const firstRow = readData.values?.[0];
-    if (!firstRow || firstRow.length === 0) {
-      const writeUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
-        sheetId
-      )}/values/${encodeURIComponent(headerRange)}?valueInputOption=RAW`;
-
-      await fetch(writeUrl, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ values: [SHEET_HEADERS] }),
-      });
-    }
-    headersVerified = true;
+  if (!readRes.ok) {
+    const text = await readRes.text();
+    logger.warn("Failed to read Google Sheet header row", {
+      status: readRes.status,
+      sheetName,
+      responseBody: text,
+    });
+    return;
   }
+
+  const readData = (await readRes.json()) as { values?: string[][] };
+  const firstRow = readData.values?.[0];
+  if (!firstRow || firstRow.length === 0) {
+    const writeUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+      sheetId
+    )}/values/${encodeURIComponent(headerRange)}?valueInputOption=RAW`;
+
+    const writeRes = await fetch(writeUrl, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ values: [SHEET_HEADERS] }),
+    });
+
+    if (!writeRes.ok) {
+      const text = await writeRes.text();
+      logger.warn("Failed to write Google Sheet header row", {
+        status: writeRes.status,
+        sheetName,
+        responseBody: text,
+      });
+      return;
+    }
+  }
+  headersVerified = true;
 }
 
 /**
@@ -201,10 +248,14 @@ export async function appendLeadToSheet(
 ): Promise<SheetSyncResult> {
   const config = getGoogleSheetsConfig();
   if (!config) {
+    const missing = getMissingGoogleSheetsEnvVars();
+    logger.warn("Google Sheets append skipped due to missing env vars", {
+      missingEnvVars: missing,
+      leadId: lead.id,
+    });
     return {
       synced: false,
-      reason:
-        "Google Sheets env vars (GOOGLE_SHEET_ID, GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY) are not set",
+      reason: `Missing Google Sheets env vars: ${missing.join(", ")}`,
     };
   }
 
@@ -233,6 +284,12 @@ export async function appendLeadToSheet(
 
   if (!response.ok) {
     const text = await response.text();
+    logger.error("Google Sheets append API returned error", undefined, {
+      status: response.status,
+      sheetName: config.sheetName,
+      leadId: lead.id,
+      responseBody: text,
+    });
     throw new Error(`Google Sheets append error (${response.status}): ${text}`);
   }
 
@@ -245,8 +302,9 @@ export async function appendLeadToSheet(
 export async function listLeadsFromSheet(limit = 50): Promise<SheetLeadRow[]> {
   const config = getGoogleSheetsConfig();
   if (!config) {
+    const missing = getMissingGoogleSheetsEnvVars();
     throw new Error(
-      "Google Sheets env vars (GOOGLE_SHEET_ID, GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY) are not set"
+      `Missing Google Sheets env vars: ${missing.join(", ")}`
     );
   }
 
@@ -266,6 +324,11 @@ export async function listLeadsFromSheet(limit = 50): Promise<SheetLeadRow[]> {
 
   if (!response.ok) {
     const text = await response.text();
+    logger.error("Google Sheets read API returned error", undefined, {
+      status: response.status,
+      sheetName: config.sheetName,
+      responseBody: text,
+    });
     throw new Error(`Google Sheets read error (${response.status}): ${text}`);
   }
 

@@ -12,6 +12,7 @@ import PatientReviews from "@/components/Home_pages/PatientReviews";
 import FAQSection from "@/components/FAQSection";
 import InquirySection from "@/components/Home_pages/InquirySection";
 import ChatbotWidget from "@/components/Home_pages/ChatbotWidget";
+import WelcomePopup from "@/components/Home_pages/WelcomePopup";
 import Footer from "@/components/Footer";
 
 export default function Page() {
@@ -35,6 +36,7 @@ export default function Page() {
       <InquirySection />
       <Footer />
       <ChatbotWidget />
+      <WelcomePopup />
     </div>
   );
 }

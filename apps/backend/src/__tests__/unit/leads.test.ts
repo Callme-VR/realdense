@@ -4,9 +4,12 @@ import { createLeadSchema } from "../../routes/leads.js";
 import {
   appendLeadToSheet,
   formatLeadRow,
+  getMissingGoogleSheetsEnvVars,
   isGoogleSheetsConfigured,
   listLeadsFromSheet,
 } from "../../services/googleSheets.js";
+import { serializeError } from "../../utils/logger.js";
+import app from "../../index.js";
 
 describe("createLeadSchema", () => {
   it("accepts minimal hero callback payload with default country code", () => {
@@ -114,5 +117,68 @@ describe("googleSheets service", () => {
     if (prevId !== undefined) process.env.GOOGLE_SHEET_ID = prevId;
     if (prevEmail !== undefined) process.env.GOOGLE_CLIENT_EMAIL = prevEmail;
     if (prevKey !== undefined) process.env.GOOGLE_PRIVATE_KEY = prevKey;
+  });
+});
+
+describe("backend error logging and handlers", () => {
+  it("serializes Error instances with stack and safely handles circular values", () => {
+    const err = new Error("Boom");
+    const serialized = serializeError(err);
+    expect(serialized.name).toBe("Error");
+    expect(serialized.message).toBe("Boom");
+    expect(serialized.stack).toContain("Boom");
+
+    const circular: Record<string, unknown> = {};
+    circular.self = circular;
+    const circularSerialized = serializeError(circular);
+    expect(circularSerialized.name).toBe("NonErrorThrown");
+    expect(circularSerialized.message).toBe("[object Object]");
+  });
+
+  it("reports missing Google Sheets env var names", () => {
+    const prevId = process.env.GOOGLE_SHEET_ID;
+    delete process.env.GOOGLE_SHEET_ID;
+
+    expect(getMissingGoogleSheetsEnvVars()).toContain("GOOGLE_SHEET_ID");
+
+    if (prevId !== undefined) process.env.GOOGLE_SHEET_ID = prevId;
+  });
+
+  it("returns structured JSON with requestId for 404 and invalid JSON payloads", async () => {
+    const server = app.listen(0);
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        throw new Error("Expected numeric port");
+      }
+      const baseUrl = `http://127.0.0.1:${address.port}`;
+
+      const notFoundRes = await fetch(`${baseUrl}/does-not-exist`);
+      const notFoundJson = (await notFoundRes.json()) as {
+        success: boolean;
+        requestId?: string;
+        error: string;
+      };
+      expect(notFoundRes.status).toBe(404);
+      expect(notFoundJson.success).toBe(false);
+      expect(notFoundJson.requestId).toBeDefined();
+
+      const badJsonRes = await fetch(`${baseUrl}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{bad-json",
+      });
+      const badJsonBody = (await badJsonRes.json()) as {
+        success: boolean;
+        requestId?: string;
+        error: string;
+      };
+      expect(badJsonRes.status).toBe(400);
+      expect(badJsonBody.success).toBe(false);
+      expect(badJsonBody.error).toBe("Invalid JSON payload");
+      expect(badJsonBody.requestId).toBeDefined();
+    } finally {
+      server.close();
+    }
   });
 });
