@@ -34,64 +34,64 @@ const resultsData: ResultItem[] = [
     title: "Hairline + Crown",
     grafts: "FUE 3,200 grafts",
     categories: ["Hairline", "Crown"],
-    beforeImg: "/images/transformations/case-01-before.webp",
-    afterImg: "/images/transformations/case-01-after.webp",
+    beforeImg: "/images/transformations/case-01-before-v2.webp",
+    afterImg: "/images/transformations/case-01-after-v2.webp",
   },
   {
     id: 2,
     title: "Hairline Restoration",
     grafts: "DHI 1,800 grafts",
     categories: ["Hairline"],
-    beforeImg: "/images/transformations/case-02-before.webp",
-    afterImg: "/images/transformations/case-02-after.webp",
+    beforeImg: "/images/transformations/case-02-before-v2.webp",
+    afterImg: "/images/transformations/case-02-after-v2.webp",
   },
   {
     id: 3,
     title: "Crown Restoration",
     grafts: "Sapphire FUE 2,400 grafts",
     categories: ["Crown"],
-    beforeImg: "/images/transformations/case-03-before.webp",
-    afterImg: "/images/transformations/case-03-after.webp",
+    beforeImg: "/images/transformations/case-01-before-v2.webp",
+    afterImg: "/images/transformations/case-01-after-v2.webp",
   },
   {
     id: 4,
     title: "Full Restoration",
     grafts: "DHI - 4,100 grafts",
     categories: ["Full Restoration"],
-    beforeImg: "/images/transformations/case-04-before.webp",
-    afterImg: "/images/transformations/case-04-after.webp",
+    beforeImg: "/images/transformations/case-02-before-v2.webp",
+    afterImg: "/images/transformations/case-02-after-v2.webp",
   },
   {
     id: 5,
     title: "Full Restoration",
     grafts: "DHI - 4,100 grafts",
     categories: ["Full Restoration", "Beard"],
-    beforeImg: "/images/transformations/case-04-before.webp",
-    afterImg: "/images/transformations/case-04-after.webp",
+    beforeImg: "/images/transformations/case-01-before-v2.webp",
+    afterImg: "/images/transformations/case-01-after-v2.webp",
   },
   {
     id: 6,
     title: "Crown Restoration",
     grafts: "Sapphire FUE 2,400 grafts",
     categories: ["Crown"],
-    beforeImg: "/images/transformations/case-03-before.webp",
-    afterImg: "/images/transformations/case-03-after.webp",
+    beforeImg: "/images/transformations/case-02-before-v2.webp",
+    afterImg: "/images/transformations/case-02-after-v2.webp",
   },
   {
     id: 7,
     title: "Hairline + Crown",
     grafts: "FUE 3,200 grafts",
     categories: ["Hairline", "Crown", "Eyebrows"],
-    beforeImg: "/images/transformations/case-01-before.webp",
-    afterImg: "/images/transformations/case-01-after.webp",
+    beforeImg: "/images/transformations/case-01-before-v2.webp",
+    afterImg: "/images/transformations/case-01-after-v2.webp",
   },
   {
     id: 8,
     title: "Hairline Restoration",
     grafts: "DHI 1,800 grafts",
     categories: ["Hairline"],
-    beforeImg: "/images/transformations/case-02-before.webp",
-    afterImg: "/images/transformations/case-02-after.webp",
+    beforeImg: "/images/transformations/case-02-before-v2.webp",
+    afterImg: "/images/transformations/case-02-after-v2.webp",
   },
 ];
 
@@ -314,11 +314,10 @@ export default function PatientResults(): React.JSX.Element {
                           setActiveCategory(cat);
                           setIsDropdownOpen(false);
                         }}
-                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[12px] font-medium transition-colors ${
-                          activeCategory === cat
-                            ? "bg-white/15 text-[#00a8ff] font-bold"
-                            : "text-white/90 hover:bg-white/10"
-                        }`}
+                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[12px] font-medium transition-colors ${activeCategory === cat
+                          ? "bg-white/15 text-[#00a8ff] font-bold"
+                          : "text-white/90 hover:bg-white/10"
+                          }`}
                       >
                         <span>{cat}</span>
                         {activeCategory === cat && (
@@ -379,20 +378,20 @@ export default function PatientResults(): React.JSX.Element {
               item.id === 1
                 ? "max-sm:order-1"
                 : item.id === 2
-                ? "max-sm:order-2"
-                : item.id === 3
-                ? "max-sm:order-3"
-                : item.id === 4
-                ? "max-sm:order-4"
-                : item.id === 8
-                ? "max-sm:order-5"
-                : item.id === 7
-                ? "max-sm:order-6"
-                : item.id === 5
-                ? "max-sm:order-7"
-                : item.id === 6
-                ? "max-sm:order-8"
-                : "";
+                  ? "max-sm:order-2"
+                  : item.id === 3
+                    ? "max-sm:order-3"
+                    : item.id === 4
+                      ? "max-sm:order-4"
+                      : item.id === 8
+                        ? "max-sm:order-5"
+                        : item.id === 7
+                          ? "max-sm:order-6"
+                          : item.id === 5
+                            ? "max-sm:order-7"
+                            : item.id === 6
+                              ? "max-sm:order-8"
+                              : "";
 
             return (
               <div
