@@ -16,7 +16,7 @@ interface GraftStageOption {
 interface TechniqueRateOption {
   id: string;
   label: string;
-  ratePerGraft: number;
+  tagline: string;
   summary: string;
   href: string;
   highlighted?: boolean;
@@ -69,21 +69,21 @@ const techniqueRates: TechniqueRateOption[] = [
   {
     id: "fue",
     label: "FUE Hair Transplant",
-    ratePerGraft: 50,
+    tagline: "Minimal downtime",
     summary: "Individual follicle extraction with minimal downtime",
     href: "/services/fue",
   },
   {
     id: "fut",
     label: "FUT Strip Method",
-    ratePerGraft: 70,
+    tagline: "High single-session yield",
     summary: "High-yield donor strip dissection for larger sessions",
     href: "/services/fut",
   },
   {
     id: "realdense",
     label: "Realdense (QHT)",
-    ratePerGraft: 100,
+    tagline: "Max density & precision",
     summary: "Simultaneous extraction and dense implanter placement",
     href: "/services/qht",
     highlighted: true,
@@ -93,44 +93,35 @@ const techniqueRates: TechniqueRateOption[] = [
 const publishedPerGraftRows = [
   {
     label: "FUE Hair Transplant",
-    rate: "₹50",
-    note: "per graft",
+    focus: "Minimal downtime & fine extraction",
     href: "/services/fue",
     highlighted: false,
   },
   {
     label: "Ultra Dense FUE",
-    rate: "₹50",
-    note: "per graft",
+    focus: "High hairline packing & precision",
     href: "/services/ultradense",
     highlighted: false,
   },
   {
     label: "FUT Hair Transplant",
-    rate: "₹70",
-    note: "per graft",
+    focus: "High-yield grafts in one sitting",
     href: "/services/fut",
     highlighted: false,
   },
   {
     label: "Realdense (QHT)",
-    rate: "₹100",
-    note: "per graft",
+    focus: "Rapid placement & peak graft survival",
     href: "/services/qht",
     highlighted: true,
   },
   {
     label: "Robotic Hair Transplant",
-    rate: "₹100",
-    note: "per graft",
+    focus: "Consistent automated follicle harvesting",
     href: "/services/female",
     highlighted: false,
   },
 ];
-
-function formatInr(amount: number): string {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
 
 export default function CostEstimatorSection() {
   const [selectedStageId, setSelectedStageId] = useState<string>("grade-3-4");
@@ -143,9 +134,6 @@ export default function CostEstimatorSection() {
     techniqueRates.find((t) => t.id === selectedTechniqueId) ??
     techniqueRates[0];
 
-  const minEstimate = activeStage.minGrafts * activeTechnique.ratePerGraft;
-  const maxEstimate = activeStage.maxGrafts * activeTechnique.ratePerGraft;
-
   return (
     <section
       id="cost-estimator"
@@ -155,21 +143,21 @@ export default function CostEstimatorSection() {
         {/* Section Heading */}
         <div className="max-w-3xl mb-10 sm:mb-14">
           <p className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.22em] text-[#0066b3] mb-2.5">
-            COST CALCULATOR &amp; RATES
+            GRAFT &amp; TECHNIQUE ESTIMATOR
           </p>
           <h2 className="text-[26px] sm:text-[36px] lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.15] text-[#001e56]">
             Estimate Your Hair Transplant{" "}
-            <span className="text-[#0066b3]">Investment</span>
+            <span className="text-[#0066b3]">Graft Plan</span>
           </h2>
           <p className="mt-3.5 text-[14.5px] sm:text-[16px] leading-[1.7] text-[#475569]">
             Select your coverage area and preferred method to preview an
-            indicative budget based on our published per-graft rates, then review
-            the complete clinic rate table alongside it.
+            estimated graft count and treatment approach, then review each
+            clinical technique alongside it.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left: Interactive Graft & Cost Estimator */}
+          {/* Left: Interactive Graft Estimator */}
           <div className="lg:col-span-7 rounded-[24px] sm:rounded-[28px] bg-[#f6fbff] border border-[#d5eaf7] p-5 sm:p-7 lg:p-8 shadow-[0_8px_30px_rgba(0,30,86,0.06)]">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-11 h-11 rounded-xl bg-[#001e56] text-white flex items-center justify-center shrink-0">
@@ -177,7 +165,7 @@ export default function CostEstimatorSection() {
               </div>
               <div>
                 <h3 className="text-[18px] sm:text-[20px] font-bold text-[#001e56] leading-tight">
-                  Interactive Cost Estimator
+                  Interactive Graft Estimator
                 </h3>
                 <p className="text-[13px] text-[#475569]">
                   Choose coverage zone and technique
@@ -256,8 +244,8 @@ export default function CostEstimatorSection() {
                       <div className="text-[14px] font-bold text-[#001e56]">
                         {tech.label}
                       </div>
-                      <div className="mt-1 text-[13px] font-extrabold text-[#0066b3]">
-                        Starts at ₹{tech.ratePerGraft}/graft
+                      <div className="mt-1 text-[13px] font-bold text-[#0066b3]">
+                        {tech.tagline}
                       </div>
                     </button>
                   );
@@ -273,10 +261,11 @@ export default function CostEstimatorSection() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/15">
                 <div>
                   <span className="text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#7dd3fc] block">
-                    INDICATIVE COST RANGE
+                    ESTIMATED GRAFT RANGE
                   </span>
                   <p className="mt-1 text-[24px] sm:text-[30px] font-extrabold tracking-tight text-white">
-                    {formatInr(minEstimate)} - {formatInr(maxEstimate)}
+                    {activeStage.minGrafts.toLocaleString("en-IN")} -{" "}
+                    {activeStage.maxGrafts.toLocaleString("en-IN")} grafts
                   </p>
                 </div>
 
@@ -284,7 +273,7 @@ export default function CostEstimatorSection() {
                   href="#consultation-form"
                   className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-xl bg-white text-[#001e56] font-bold text-[14px] hover:bg-[#e9f4fd] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#001e56]"
                 >
-                  <span>Get Exact Quote</span>
+                  <span>Request Personalised Plan</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
@@ -292,11 +281,10 @@ export default function CostEstimatorSection() {
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
                 <div>
                   <span className="text-white/70 block text-[11.5px]">
-                    Estimated Grafts
+                    Pattern Stage
                   </span>
                   <span className="font-bold text-white">
-                    {activeStage.minGrafts.toLocaleString("en-IN")} -{" "}
-                    {activeStage.maxGrafts.toLocaleString("en-IN")} grafts
+                    {activeStage.sublabel}
                   </span>
                 </div>
                 <div>
@@ -304,7 +292,7 @@ export default function CostEstimatorSection() {
                     Selected Technique
                   </span>
                   <span className="font-bold text-white">
-                    {activeTechnique.label} (₹{activeTechnique.ratePerGraft}/graft)
+                    {activeTechnique.label}
                   </span>
                 </div>
                 <div>
@@ -322,11 +310,11 @@ export default function CostEstimatorSection() {
                   className="w-4 h-4 text-[#7dd3fc] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
-                <span>
-                  {activeStage.description} Final graft count and exact pricing
-                  are confirmed after a doctor evaluates your donor density and
-                  scalp area.
-                </span>
+                  <span>
+                    {activeStage.description} Final graft count and your custom
+                    treatment plan are confirmed after a doctor evaluates your
+                    donor density and scalp area.
+                  </span>
               </p>
             </div>
           </div>
@@ -343,7 +331,7 @@ export default function CostEstimatorSection() {
                 </div>
                 <div className="px-5 sm:px-6 py-4 border-l border-[#e0eff8] flex items-center">
                   <span className="text-[13px] sm:text-[13.5px] font-bold text-[#001e56]">
-                    Cost per Graft at{" "}
+                    Clinical Focus at{" "}
                     <span className="text-[#0066b3]">RealDense</span>
                   </span>
                 </div>
@@ -380,11 +368,7 @@ export default function CostEstimatorSection() {
                     }`}
                   >
                     <span className="text-[13.5px] sm:text-[14.5px] font-medium text-[#334155] leading-snug">
-                      Starts from{" "}
-                      <span className="font-extrabold text-[#0061a8] text-[15.5px] sm:text-[16.5px]">
-                        {row.rate}
-                      </span>{" "}
-                      {row.note}
+                      {row.focus}
                     </span>
                   </div>
                 </div>
@@ -394,13 +378,13 @@ export default function CostEstimatorSection() {
             {/* Quick Graft Guide Reference Card */}
             <div className="rounded-[22px] bg-[#edf7fe] border border-[#cdebfd] p-5 sm:p-6">
               <h3 className="text-[16px] font-bold text-[#001e56] mb-2">
-                How grafts relate to total session cost
+                How grafts shape your treatment plan
               </h3>
               <p className="text-[13.5px] leading-[1.65] text-[#475569] mb-4">
-                One follicular graft typically contains 1 to 4 hairs. Your total
-                cost combines the required graft count, the extraction method,
-                and whether additional surgical complexity applies (such as
-                unshaven or corrective repair cases).
+                One follicular graft typically contains 1 to 4 hairs. Your
+                personalised plan combines the required graft count, the
+                extraction method, and whether additional surgical complexity
+                applies (such as unshaven or corrective repair cases).
               </p>
               <Link
                 href="/services"

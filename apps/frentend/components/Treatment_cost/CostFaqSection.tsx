@@ -13,19 +13,19 @@ const costFaqs: CostFAQItem[] = [
     id: 1,
     question: "How is hair transplant cost calculated at Realdense?",
     answer:
-      "Your cost is based on the number of follicular grafts needed for your baldness grade and the surgical method selected. Published per-graft rates start at ₹50 for FUE, ₹70 for FUT, and ₹100 for Realdense (QHT), while focused session packages start from ₹65,000 depending on the treatment area.",
+      "Your personalised plan is based on the number of follicular grafts needed for your baldness grade and the surgical method selected (FUE, FUT, or Realdense QHT), confirmed after an in-person or photo scalp evaluation.",
   },
   {
     id: 2,
-    question: "Why does Realdense (QHT) cost more per graft than standard FUE?",
+    question: "Why does Realdense (QHT) differ from standard FUE?",
     answer:
-      "Realdense uses simultaneous extraction and implanter placement to reduce the time follicles spend outside the body. That workflow requires specialized implanter pens, higher magnification, and a larger surgical team, which is reflected in the ₹100 per-graft starting rate.",
+      "Realdense uses simultaneous extraction and implanter placement to reduce the time follicles spend outside the body. That workflow requires specialized implanter pens, higher magnification, and a larger surgical team.",
   },
   {
     id: 3,
-    question: "What is the typical cost for crown or repair procedures?",
+    question: "How are crown or repair procedures planned?",
     answer:
-      "Crown restoration typically ranges from ₹80,000 to ₹1,50,000 for moderate thinning and ₹1,50,000 to ₹3,00,000 when higher graft counts are required. Minor hair transplant repairs generally range from ₹60,000 to ₹1,20,000, while major corrective work ranges from ₹1,50,000 to ₹3,00,000.",
+      "Crown restoration and corrective repairs depend on swirl pattern complexity, donor reserve, and whether previous scarring must be concealed. Our surgeons map your exact graft requirement during consultation before sharing a written plan.",
   },
   {
     id: 4,

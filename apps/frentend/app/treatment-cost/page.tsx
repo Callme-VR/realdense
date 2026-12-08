@@ -13,7 +13,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Hair Transplant Treatment Cost in India | Realdense Clinic",
   description:
-    "Explore transparent hair transplant pricing at Realdense Clinic: per-graft rates starting from ₹50, procedure packages, interactive cost estimator, and key pricing factors.",
+    "Explore transparent hair transplant treatment planning at Realdense Clinic: personalised graft assessment, procedure packages, interactive estimator, and key planning factors.",
 };
 
 export default function TreatmentCostPage() {

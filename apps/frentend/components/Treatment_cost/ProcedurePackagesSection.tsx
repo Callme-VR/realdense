@@ -9,8 +9,6 @@ interface ProcedurePackage {
   title: string;
   shortDesc: string;
   category: string;
-  price: string;
-  priceSuffix: string;
   popular?: boolean;
   features: string[];
   serviceHref: string;
@@ -31,8 +29,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Individual follicular units extracted and implanted for natural density without a linear scar.",
     category: "hair-transplant",
-    price: "₹90,000",
-    priceSuffix: "/session (from ₹50/graft)",
     features: [
       "Natural-looking results",
       "Minimal downtime",
@@ -46,8 +42,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Direct implanter placement designed for higher density, exact angle control, and rapid recovery.",
     category: "hair-transplant",
-    price: "₹1,20,000",
-    priceSuffix: "/session (from ₹100/graft)",
     popular: true,
     features: [
       "Maximum placement density",
@@ -62,8 +56,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Advanced FUE technique using precision sapphire blades for finer micro-channels.",
     category: "hair-transplant",
-    price: "₹1,10,000",
-    priceSuffix: "/session",
     features: [
       "More precise graft placement",
       "Reduced tissue trauma",
@@ -77,12 +69,10 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Proven strip method suited for patients requiring high graft counts in a single session.",
     category: "hair-transplant",
-    price: "₹45,000 - ₹95,000",
-    priceSuffix: "typical range (from ₹70/graft)",
     features: [
       "High single-session graft yield",
       "Microscopic unit dissection",
-      "Cost-effective for larger areas",
+      "Suited for extensive coverage",
     ],
     serviceHref: "/services/fut",
   },
@@ -92,8 +82,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Designed to recreate a natural, dense, and age-appropriate hairline contour.",
     category: "hairline-crown",
-    price: "₹80,000",
-    priceSuffix: "/session",
     features: [
       "Natural hairline design",
       "Face-framing symmetry",
@@ -107,8 +95,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Specialized swirl-pattern transplantation tailored for vertex and crown thinning.",
     category: "hairline-crown",
-    price: "₹95,000",
-    priceSuffix: "/session (₹80k - ₹3L range)",
     features: [
       "Natural crown swirl pattern",
       "High graft survival",
@@ -122,8 +108,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Facial hair follicle transplantation to sculpt a fuller, even, patch-free beard.",
     category: "facial-hair",
-    price: "₹85,000",
-    priceSuffix: "/session",
     features: [
       "Natural beard growth",
       "Custom facial contour",
@@ -137,8 +121,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Precision single-hair micro-grafting to restore full, naturally angled eyebrows.",
     category: "facial-hair",
-    price: "₹65,000",
-    priceSuffix: "/session",
     features: [
       "Ultra-fine single-hair precision",
       "Custom eyebrow arch",
@@ -152,8 +134,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Expert revision procedure to correct unnatural hairlines, low density, or visible scarring.",
     category: "corrective",
-    price: "₹1,30,000",
-    priceSuffix: "/session (₹60k minor - ₹3L major)",
     features: [
       "Fixes unnatural hairlines",
       "Donor & scar concealment",
@@ -167,8 +147,6 @@ const procedurePackages: ProcedurePackage[] = [
     shortDesc:
       "Comprehensive surgical and supportive therapy plan to arrest shedding and restore density.",
     category: "corrective",
-    price: "₹75,000",
-    priceSuffix: "/session",
     features: [
       "Supports dormant follicles",
       "Restores hair volume",
@@ -198,11 +176,11 @@ export default function ProcedurePackagesSection() {
             PROCEDURE PACKAGES
           </p>
           <h2 className="text-[26px] sm:text-[36px] lg:text-[44px] font-extrabold leading-[1.15] tracking-tight text-[#001e56]">
-            Treatment Pricing{" "}
+            Treatment Plans{" "}
             <span className="text-[#0066b3]">by Procedure</span>
           </h2>
           <p className="mt-3 text-[14.5px] sm:text-[16px] leading-relaxed text-[#475569]">
-            Compare starting session prices across scalp, facial hair, and
+            Explore tailored surgical approaches across scalp, facial hair, and
             corrective procedures, or filter by treatment focus.
           </p>
         </div>
@@ -279,16 +257,13 @@ export default function ProcedurePackagesSection() {
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-[#e8f2fb] flex items-end justify-between gap-3">
+              <div className="pt-4 border-t border-[#e8f2fb] flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11.5px] font-semibold text-[#475569] block">
-                    Starting From
+                  <span className="text-[13px] font-bold text-[#001e56] block">
+                    Personalised Plan
                   </span>
-                  <div className="text-[23px] sm:text-[26px] font-extrabold text-[#001e56] leading-tight mt-0.5">
-                    {pkg.price}
-                  </div>
                   <span className="text-[12px] font-medium text-[#475569] block mt-0.5">
-                    {pkg.priceSuffix}
+                    Tailored after assessment
                   </span>
                 </div>
 
@@ -320,7 +295,7 @@ export default function ProcedurePackagesSection() {
                 PERSONALISED FOR YOU
               </span>
               <h3 className="text-[22px] sm:text-[26px] font-extrabold leading-tight">
-                Get an Accurate Price{" "}
+                Get a Personalised Plan{" "}
                 <span className="text-[#38bdf8]">for Your Hair Goals.</span>
               </h3>
             </div>

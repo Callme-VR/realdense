@@ -20,7 +20,7 @@ const costFactors: CostFactor[] = [
     step: "02",
     title: "Technique Chosen",
     description:
-      "Standard FUE starts from ₹50 per graft, FUT starts from ₹70 per graft, and Realdense (QHT) starts from ₹100 per graft due to specialized tools and implanters.",
+      "Standard FUE, FUT strip dissection, and Realdense (QHT) each use different surgical instruments, magnification workflows, and team sizes tailored to your density goals.",
   },
   {
     step: "03",

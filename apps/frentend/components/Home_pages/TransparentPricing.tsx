@@ -11,7 +11,6 @@ interface PricingCard {
   shortDesc: string;
   category: string;
   popular?: boolean;
-  price: string;
   features: string[];
 }
 
@@ -32,7 +31,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Designed to recreate a natural, dense, and age-appropriate hairline contour.",
     category: "Hairline Restoration",
-    price: "₹80,000",
     features: [
       "Natural hairline design",
       "Face-framing symmetry",
@@ -45,7 +43,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Individual follicular units extracted and implanted for a natural look.",
     category: "Hair Transplant",
-    price: "₹90,000",
     features: [
       "Natural-looking results",
       "Minimal downtime",
@@ -59,7 +56,6 @@ const pricingCards: PricingCard[] = [
       "Direct hair implantation for higher density and precision.",
     category: "Hair Transplant",
     popular: true,
-    price: "₹1,20,000",
     features: [
       "Maximum density",
       "No pre-made incisions",
@@ -72,7 +68,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Advanced technique using sapphire blades for finer incisions.",
     category: "Hair Transplant",
-    price: "₹1,10,000",
     features: [
       "More precise graft placement",
       "Less trauma to scalp",
@@ -85,7 +80,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Specialized swirl-pattern transplantation for vertex and crown hair loss.",
     category: "Crown Restoration",
-    price: "₹95,000",
     features: [
       "Natural crown swirl design",
       "High graft survival",
@@ -98,7 +92,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Facial hair follicle transplantation to sculpt a full, patch-free beard.",
     category: "Beard Transplant",
-    price: "₹85,000",
     features: [
       "Natural beard growth",
       "Custom facial contour",
@@ -111,7 +104,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Precision micro-grafting to restore full, naturally shaped eyebrows.",
     category: "Eyebrow Transplant",
-    price: "₹65,000",
     features: [
       "Ultra-fine precision",
       "Custom eyebrow arch",
@@ -124,7 +116,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Expert revision procedure to correct previous unsatisfactory hair transplants.",
     category: "Corrective Transplant",
-    price: "₹1,30,000",
     features: [
       "Fixes unnatural hairlines",
       "Scar concealment",
@@ -137,7 +128,6 @@ const pricingCards: PricingCard[] = [
     shortDesc:
       "Comprehensive non-surgical & surgical therapy to arrest hair loss and restore density.",
     category: "Hair Restoration",
-    price: "₹75,000",
     features: [
       "Stimulates dormant follicles",
       "Restores natural hair volume",
@@ -286,28 +276,21 @@ export default function TransparentPricing() {
                   </div>
                 </div>
 
-                {/* Price and CTA */}
-                <div className="pt-5 max-sm:pt-3.5 border-t border-slate-100 flex items-end justify-between">
+                {/* CTA Footer */}
+                <div className="pt-5 max-sm:pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[12px] max-sm:text-[10.5px] font-medium text-slate-400 mb-0.5">
-                      Starting From
+                    <p className="text-[12.5px] max-sm:text-[11px] font-semibold text-[#001e56]">
+                      Personalised Plan
                     </p>
-
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-2xl sm:text-3xl max-sm:text-[22px] font-extrabold text-[#001e56]">
-                        {card.price}
-                      </span>
-
-                      <span className="text-[12.5px] max-sm:text-[11px] font-normal text-slate-400">
-                        /session
-                      </span>
-                    </div>
+                    <p className="text-[11.5px] max-sm:text-[10.5px] text-slate-500">
+                      Tailored after assessment
+                    </p>
                   </div>
 
                   <Link
-                    href="/book-consultation"
-                    className="w-11 h-11 max-sm:w-9 max-sm:h-9 rounded-full bg-[#0cb0f2] text-white flex items-center justify-center text-lg shadow-sm hover:bg-[#0096e3] shrink-0"
-                    aria-label={`Book ${card.title}`}
+                    href="/#inquiry"
+                    className="w-11 h-11 max-sm:w-10 max-sm:h-10 rounded-full bg-[#0cb0f2] text-white flex items-center justify-center text-lg shadow-sm hover:bg-[#0096e3] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001e56] focus-visible:ring-offset-2"
+                    aria-label={`Inquire about ${card.title}`}
                   >
                     <svg
                       className="w-5 h-5 max-sm:w-4 max-sm:h-4 text-white"
@@ -315,6 +298,7 @@ export default function TransparentPricing() {
                       viewBox="0 0 24 24"
                       stroke="currentColor"
                       strokeWidth={2.2}
+                      aria-hidden="true"
                     >
                       <path
                         strokeLinecap="round"
@@ -379,8 +363,8 @@ export default function TransparentPricing() {
             {/* CTA Button */}
             <div className="shrink-0 flex items-center max-sm:w-full">
               <Link
-                href="/book-consultation"
-                className="inline-flex items-center justify-center gap-2 px-7 max-sm:px-5 py-3.5 max-sm:py-3 rounded-full bg-white text-[#001e56] font-bold text-[14px] max-sm:text-[13px] max-sm:w-full shadow-md hover:bg-[#00a8ff] hover:text-white whitespace-nowrap group"
+                href="/#inquiry"
+                className="inline-flex items-center justify-center gap-2 px-7 max-sm:px-5 py-3.5 max-sm:py-3 rounded-full bg-white text-[#001e56] font-bold text-[14px] max-sm:text-[13px] max-sm:w-full shadow-md hover:bg-[#00a8ff] hover:text-white whitespace-nowrap group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0cb0f2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001e56]"
               >
                 <span>Get a Personalised Quote</span>
 

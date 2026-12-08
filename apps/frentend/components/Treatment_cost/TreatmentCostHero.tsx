@@ -112,8 +112,8 @@ export default function TreatmentCostHero() {
         </h1>
 
         <p className="mt-3.5 sm:mt-5 mb-6 sm:mb-8 max-w-[680px] mx-auto text-[14px] sm:text-[16px] md:text-[17px] font-medium leading-[1.6] text-[#001e56]/90 px-2">
-          Clear per-graft rates starting from ₹50 and complete session packages
-          starting from ₹65,000, with every step of your plan explained before
+          Personalised graft assessments and tailored procedure plans guided by
+          experienced surgeons, with every step explained clearly before
           treatment begins.
         </p>
 
@@ -123,13 +123,13 @@ export default function TreatmentCostHero() {
             href="#cost-estimator"
             className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-xl bg-[#001e56] text-white font-semibold text-[14.5px] sm:text-[15px] shadow-[0_8px_22px_rgba(0,30,86,0.22)] hover:bg-[#0c246c] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001e56] focus-visible:ring-offset-2"
           >
-            Estimate Your Cost
+            Estimate Your Grafts
           </a>
           <a
             href="#procedure-packages"
             className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-xl bg-white/90 text-[#001e56] border border-[#94c6e8] font-semibold text-[14.5px] sm:text-[15px] hover:bg-white hover:border-[#0066b3] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001e56] focus-visible:ring-offset-2"
           >
-            View Package Pricing
+            View Procedure Plans
           </a>
         </div>
 
