@@ -17,9 +17,9 @@ interface PatientCard {
 
 const patientCards: PatientCard[] = [
   {
-    id: "kashyap-1",
-    name: "Kashyap D",
-    imageSrc: "/images/hero/patient-kashyap.webp",
+    id: "rakesh-1",
+    name: "Rakesh",
+    imageSrc: "/images/hero/Rakesh.webp",
     widthClass: "w-[17%] max-w-[195px]",
     scaleClass: "scale-[0.88] opacity-90 hover:opacity-100",
     borderClass: "border-[1.5px] sm:border-2 border-white",
@@ -29,7 +29,7 @@ const patientCards: PatientCard[] = [
   {
     id: "deepak",
     name: "Dipak M",
-    imageSrc: "/images/hero/patient-deepak.webp",
+    imageSrc: "/images/hero/Deepak.webp",
     widthClass: "w-[20%] max-w-[230px]",
     scaleClass: "scale-[0.95] hover:scale-[0.98]",
     borderClass: "border-2 sm:border-[2.5px] border-white",
@@ -37,9 +37,9 @@ const patientCards: PatientCard[] = [
     zIndexClass: "z-10",
   },
   {
-    id: "abhishek",
-    name: "Abhishek P",
-    imageSrc: "/images/hero/newP.webp",
+    id: "rajat",
+    name: "Rajat Sharma",
+    imageSrc: "/images/hero/Rajat (2).webp",
     isCenter: true,
     widthClass: "w-[23%] max-w-[275px]",
     scaleClass: "scale-100 sm:scale-105 hover:scale-[1.07]",
@@ -48,9 +48,9 @@ const patientCards: PatientCard[] = [
     zIndexClass: "z-20",
   },
   {
-    id: "ranbeer",
-    name: "Ranbir M",
-    imageSrc: "/images/hero/patient-ranbeer.webp",
+    id: "anshul",
+    name: "Anshul",
+    imageSrc: "/images/hero/Anshul.webp",
     widthClass: "w-[20%] max-w-[230px]",
     scaleClass: "scale-[0.95] hover:scale-[0.98]",
     borderClass: "border-2 sm:border-[2.5px] border-white",
@@ -58,9 +58,9 @@ const patientCards: PatientCard[] = [
     zIndexClass: "z-10",
   },
   {
-    id: "kashyap-2",
-    name: "Kashyap D",
-    imageSrc: "/images/hero/patient-kashyap.webp",
+    id: "rakesh-2",
+    name: "Rakesh",
+    imageSrc: "/images/hero/Rakesh.webp",
     widthClass: "w-[17%] max-w-[195px]",
     scaleClass: "scale-[0.88] opacity-90 hover:opacity-100",
     borderClass: "border-[1.5px] sm:border-2 border-white",
@@ -71,24 +71,24 @@ const patientCards: PatientCard[] = [
 
 const mobileHeroCards = [
   {
-    id: "abhishek",
-    name: "Abhishek P",
-    imageSrc: "/images/hero/newP.webp",
+    id: "rajat",
+    name: "Rajat Sharma",
+    imageSrc: "/images/hero/Rajat (2).webp",
   },
   {
     id: "deepak",
     name: "Dipak M",
-    imageSrc: "/images/hero/patient-deepak.webp",
+    imageSrc: "/images/hero/Deepak.webp",
   },
   {
-    id: "ranbeer",
-    name: "Ranbir M",
-    imageSrc: "/images/hero/patient-ranbeer.webp",
+    id: "anshul",
+    name: "Anshul",
+    imageSrc: "/images/hero/Anshul.webp",
   },
   {
-    id: "kashyap",
-    name: "Kashyap D",
-    imageSrc: "/images/hero/patient-kashyap.webp",
+    id: "rakesh",
+    name: "Rakesh",
+    imageSrc: "/images/hero/Rakesh.webp",
   },
 ];
 

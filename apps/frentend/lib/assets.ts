@@ -12,10 +12,10 @@ export const ASSETS = {
     background: "/images/hero/hero-background.webp",
     video: "/images/hero/wave.mp4",
     patients: {
-      kashyap: "/images/hero/patient-kashyap.webp",
-      deepak: "/images/hero/patient-deepak.webp",
-      abhishek: "/images/hero/patient-abhishek.webp",
-      ranbeer: "/images/hero/patient-ranbeer.webp",
+      rajat: "/images/hero/Rajat (2).webp",
+      deepak: "/images/hero/Deepak.webp",
+      anshul: "/images/hero/Anshul.webp",
+      rakesh: "/images/hero/Rakesh.webp",
     },
   },
   transformations: {
