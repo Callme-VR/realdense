@@ -15,15 +15,9 @@ export interface CreateLeadResponse {
   error?: string;
 }
 
-const API_BASE_URL = (
-  process.env.API_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:3001"
-).replace(/\/+$/, "");
-
 /**
- * Submits a patient lead or consultation form to the Express backend,
- * which syncs the lead row directly to Google Sheets.
+ * Submits a patient lead or consultation form to the same-origin Next.js API
+ * route (/api/leads), which forwards it to the Express + Google Sheets backend.
  */
 export async function submitLead(
   payload: CreateLeadInput
@@ -32,20 +26,27 @@ export async function submitLead(
     payload.sourcePage ??
     (typeof window !== "undefined" ? window.location.pathname : undefined);
 
-  const response = await fetch(`${API_BASE_URL}/api/leads`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      fullName: payload.fullName.trim(),
-      countryCode: payload.countryCode?.trim() || "+91",
-      phone: payload.phone.trim(),
-      email: payload.email?.trim() || "",
-      city: payload.city?.trim() || "",
-      preferredDate: payload.preferredDate?.trim() || "",
-      sourcePage: sourcePage || "",
-      message: payload.message?.trim() || "",
-    }),
-  });
+  let response: Response;
+  try {
+    response = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: payload.fullName.trim(),
+        countryCode: payload.countryCode?.trim() || "+91",
+        phone: payload.phone.trim(),
+        email: payload.email?.trim() || "",
+        city: payload.city?.trim() || "",
+        preferredDate: payload.preferredDate?.trim() || "",
+        sourcePage: sourcePage || "",
+        message: payload.message?.trim() || "",
+      }),
+    });
+  } catch {
+    throw new Error(
+      "Unable to reach the server. Please check your connection and try again."
+    );
+  }
 
   const data = (await response.json().catch(() => ({}))) as CreateLeadResponse;
 
