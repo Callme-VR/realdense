@@ -222,7 +222,7 @@ export default function OurApproach(): React.JSX.Element {
             {/* Image only: no card, border, or shadow */}
             <div className="relative w-full max-w-[680px] lg:max-w-[740px]">
               <Image
-                src="/images/transformations/before-and-after-banner.webp"
+                src="/images/transformations/beforeandafter.webp"
                 alt="Before and after hair restoration results"
                 width={1200}
                 height={800}
